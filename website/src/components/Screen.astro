@@ -8,14 +8,22 @@ interface Props {
   sizes?: string; eager?: boolean; class?: string;
 }
 const { src, dark, alt, sizes = '(max-width: 720px) 70vw, 320px', eager = false, class: cls } = Astro.props;
-const widths = [320, 480, 640, 900];
-const light = await getImage({ src, widths, format: 'webp' });
-const night = dark ? await getImage({ src: dark, widths, format: 'webp' }) : null;
+// Screenshots carry small text, so they are kept crisp: high quality (the sources are already lossy webp),
+// the full 1080 px source as the largest size, and a sizes hint 1.4x the layout slot so the browser takes the
+// next size up instead of squeezing a just-big-enough one (a 1.5x downscale looks soft on small text).
+const widths = [320, 480, 640, 900, 1080];
+const quality = 90;
+const light = await getImage({ src, widths, format: 'webp', quality });
+const night = dark ? await getImage({ src: dark, widths, format: 'webp', quality }) : null;
+// Only the slot widths are scaled, never the media conditions in front of them.
+const boosted = sizes.split(',').map((part) =>
+  part.replace(/^(\s*\([^)]*\)\s*)?(.*)$/, (_m, media = '', slot) => media + slot.replace(/(\d+(?:\.\d+)?)(px|vw)/g, 'calc($1$2 * 1.4)')),
+).join(',');
 ---
 <div class:list={['phone', cls]}>
   <picture>
-    {night && <source media="(prefers-color-scheme: dark)" srcset={night.srcSet.attribute} sizes={sizes} />}
-    <img src={light.src} srcset={light.srcSet.attribute} sizes={sizes} alt={alt}
+    {night && <source media="(prefers-color-scheme: dark)" srcset={night.srcSet.attribute} sizes={boosted} />}
+    <img src={light.src} srcset={light.srcSet.attribute} sizes={boosted} alt={alt}
       width={src.width} height={src.height} loading={eager ? 'eager' : 'lazy'} decoding="async"
       fetchpriority={eager ? 'high' : undefined} />
   </picture>
