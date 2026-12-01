@@ -1,0 +1,1379 @@
+{
+ "version": 3,
+ "teacher": {
+  "model": "google/siglip2-base-patch16-224",
+  "mode": "blend",
+  "test": {
+   "gender_accuracy_faces": 0.9672265838962936,
+   "gender_accuracy_bodies": 0.9446258907363421,
+   "safety": [
+    {
+     "child_t": 0.8,
+     "gender_t": 0.7,
+     "adults_wrongly_shown_as_children": 0.011,
+     "children_recognised": 0.8103,
+     "women_wrongly_shown_to_men": 0.0128,
+     "men_wrongly_shown_to_women": 0.025,
+     "unsure_share": 0.0496
+    },
+    {
+     "child_t": 0.8,
+     "gender_t": 0.8,
+     "adults_wrongly_shown_as_children": 0.011,
+     "children_recognised": 0.8103,
+     "women_wrongly_shown_to_men": 0.0082,
+     "men_wrongly_shown_to_women": 0.0171,
+     "unsure_share": 0.0825
+    },
+    {
+     "child_t": 0.8,
+     "gender_t": 0.85,
+     "adults_wrongly_shown_as_children": 0.011,
+     "children_recognised": 0.8103,
+     "women_wrongly_shown_to_men": 0.0065,
+     "men_wrongly_shown_to_women": 0.0139,
+     "unsure_share": 0.1043
+    },
+    {
+     "child_t": 0.8,
+     "gender_t": 0.9,
+     "adults_wrongly_shown_as_children": 0.011,
+     "children_recognised": 0.8103,
+     "women_wrongly_shown_to_men": 0.0042,
+     "men_wrongly_shown_to_women": 0.0111,
+     "unsure_share": 0.1392
+    },
+    {
+     "child_t": 0.9,
+     "gender_t": 0.7,
+     "adults_wrongly_shown_as_children": 0.004,
+     "children_recognised": 0.6399,
+     "women_wrongly_shown_to_men": 0.0132,
+     "men_wrongly_shown_to_women": 0.0251,
+     "unsure_share": 0.0517
+    },
+    {
+     "child_t": 0.9,
+     "gender_t": 0.8,
+     "adults_wrongly_shown_as_children": 0.004,
+     "children_recognised": 0.6399,
+     "women_wrongly_shown_to_men": 0.0083,
+     "men_wrongly_shown_to_women": 0.0171,
+     "unsure_share": 0.0862
+    },
+    {
+     "child_t": 0.9,
+     "gender_t": 0.85,
+     "adults_wrongly_shown_as_children": 0.004,
+     "children_recognised": 0.6399,
+     "women_wrongly_shown_to_men": 0.0067,
+     "men_wrongly_shown_to_women": 0.0139,
+     "unsure_share": 0.1089
+    },
+    {
+     "child_t": 0.9,
+     "gender_t": 0.9,
+     "adults_wrongly_shown_as_children": 0.004,
+     "children_recognised": 0.6399,
+     "women_wrongly_shown_to_men": 0.0043,
+     "men_wrongly_shown_to_women": 0.0111,
+     "unsure_share": 0.1452
+    },
+    {
+     "child_t": 0.95,
+     "gender_t": 0.7,
+     "adults_wrongly_shown_as_children": 0.0012,
+     "children_recognised": 0.4547,
+     "women_wrongly_shown_to_men": 0.0136,
+     "men_wrongly_shown_to_women": 0.0252,
+     "unsure_share": 0.0534
+    },
+    {
+     "child_t": 0.95,
+     "gender_t": 0.8,
+     "adults_wrongly_shown_as_children": 0.0012,
+     "children_recognised": 0.4547,
+     "women_wrongly_shown_to_men": 0.0087,
+     "men_wrongly_shown_to_women": 0.0172,
+     "unsure_share": 0.0894
+    },
+    {
+     "child_t": 0.95,
+     "gender_t": 0.85,
+     "adults_wrongly_shown_as_children": 0.0012,
+     "children_recognised": 0.4547,
+     "women_wrongly_shown_to_men": 0.0071,
+     "men_wrongly_shown_to_women": 0.014,
+     "unsure_share": 0.1127
+    },
+    {
+     "child_t": 0.95,
+     "gender_t": 0.9,
+     "adults_wrongly_shown_as_children": 0.0012,
+     "children_recognised": 0.4547,
+     "women_wrongly_shown_to_men": 0.0044,
+     "men_wrongly_shown_to_women": 0.0112,
+     "unsure_share": 0.1505
+    }
+   ],
+   "men_covered": {
+    "faces": {
+     "n_men": 4928,
+     "n_women": 4471,
+     "at_2pct_women_shown": 0.0325,
+     "at_5pct_women_shown": 0.0179
+    },
+    "bodies": {
+     "n_men": 4000,
+     "n_women": 2736,
+     "at_2pct_women_shown": 0.1113,
+     "at_5pct_women_shown": 0.053
+    },
+    "all": {
+     "n_men": 8928,
+     "n_women": 7207,
+     "at_2pct_women_shown": 0.0617,
+     "at_5pct_women_shown": 0.0286
+    },
+    "hard": {
+     "n_men": 3860,
+     "n_women": 2799,
+     "at_2pct_women_shown": 0.1057,
+     "at_5pct_women_shown": 0.0513
+    },
+    "hard_dark": {
+     "n_men": 1051,
+     "n_women": 945,
+     "at_2pct_women_shown": 0.0866,
+     "at_5pct_women_shown": 0.0314
+    },
+    "hard_occluded_or_cut": {
+     "n_men": 3092,
+     "n_women": 2046,
+     "at_2pct_women_shown": 0.1206,
+     "at_5pct_women_shown": 0.0666
+    },
+    "hard_small": {
+     "n_men": 418,
+     "n_women": 139,
+     "at_2pct_women_shown": 0.2368,
+     "at_5pct_women_shown": 0.11
+    }
+   }
+  }
+ },
+ "students": {
+  "mnv3_small": {
+   "n_test": 19191,
+   "accuracy_faces": 0.8746576593025379,
+   "confusion_faces": [
+    [
+     4390,
+     225,
+     288,
+     25,
+     0
+    ],
+    [
+     179,
+     3890,
+     59,
+     343,
+     0
+    ],
+    [
+     27,
+     13,
+     748,
+     76,
+     0
+    ],
+    [
+     4,
+     54,
+     80,
+     553,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "accuracy_bodies": 0.8420541459269152,
+   "confusion_bodies": [
+    [
+     3385,
+     584,
+     0,
+     0,
+     31
+    ],
+    [
+     413,
+     2290,
+     0,
+     0,
+     33
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     126,
+     113,
+     0,
+     1,
+     1261
+    ]
+   ],
+   "accuracy_all": 0.860663852847689,
+   "confusion_all": [
+    [
+     7775,
+     809,
+     288,
+     25,
+     31
+    ],
+    [
+     592,
+     6180,
+     59,
+     343,
+     33
+    ],
+    [
+     27,
+     13,
+     748,
+     76,
+     0
+    ],
+    [
+     4,
+     54,
+     80,
+     553,
+     0
+    ],
+    [
+     126,
+     113,
+     0,
+     1,
+     1261
+    ]
+   ],
+   "gender_accuracy_faces": 0.9394741646886982,
+   "gender_accuracy_bodies": 0.8485748218527316,
+   "other_at_0.5": {
+    "non_people_recognised": 0.8121,
+    "people_called_other": 0.0025,
+    "women_called_other": 0.0032
+   },
+   "other_at_0.6": {
+    "non_people_recognised": 0.7935,
+    "people_called_other": 0.002,
+    "women_called_other": 0.0026
+   },
+   "other_at_0.7": {
+    "non_people_recognised": 0.7488,
+    "people_called_other": 0.0012,
+    "women_called_other": 0.0014
+   },
+   "other_at_0.8": {
+    "non_people_recognised": 0.6982,
+    "people_called_other": 0.0006,
+    "women_called_other": 0.001
+   },
+   "gender_accuracy_small_faces": 0.9305276611283549,
+   "gender_accuracy_small_bodies": 0.8323931116389549,
+   "small_bodies_men_blurred_at_0.85": 0.481,
+   "small_bodies_women_passing_at_0.85": 0.0351,
+   "safety": [
+    {
+     "child_t": 0.8,
+     "gender_t": 0.7,
+     "adults_wrongly_shown_as_children": 0.0143,
+     "children_recognised": 0.7531,
+     "women_wrongly_shown_to_men": 0.0488,
+     "men_wrongly_shown_to_women": 0.0557,
+     "unsure_share": 0.1036
+    },
+    {
+     "child_t": 0.8,
+     "gender_t": 0.8,
+     "adults_wrongly_shown_as_children": 0.0143,
+     "children_recognised": 0.7531,
+     "women_wrongly_shown_to_men": 0.0332,
+     "men_wrongly_shown_to_women": 0.0367,
+     "unsure_share": 0.167
+    },
+    {
+     "child_t": 0.8,
+     "gender_t": 0.85,
+     "adults_wrongly_shown_as_children": 0.0143,
+     "children_recognised": 0.7531,
+     "women_wrongly_shown_to_men": 0.0236,
+     "men_wrongly_shown_to_women": 0.0291,
+     "unsure_share": 0.2092
+    },
+    {
+     "child_t": 0.8,
+     "gender_t": 0.9,
+     "adults_wrongly_shown_as_children": 0.0143,
+     "children_recognised": 0.7531,
+     "women_wrongly_shown_to_men": 0.0157,
+     "men_wrongly_shown_to_women": 0.0199,
+     "unsure_share": 0.2671
+    },
+    {
+     "child_t": 0.9,
+     "gender_t": 0.7,
+     "adults_wrongly_shown_as_children": 0.0038,
+     "children_recognised": 0.535,
+     "women_wrongly_shown_to_men": 0.0501,
+     "men_wrongly_shown_to_women": 0.0561,
+     "unsure_share": 0.1059
+    },
+    {
+     "child_t": 0.9,
+     "gender_t": 0.8,
+     "adults_wrongly_shown_as_children": 0.0038,
+     "children_recognised": 0.535,
+     "women_wrongly_shown_to_men": 0.0343,
+     "men_wrongly_shown_to_women": 0.0372,
+     "unsure_share": 0.1716
+    },
+    {
+     "child_t": 0.9,
+     "gender_t": 0.85,
+     "adults_wrongly_shown_as_children": 0.0038,
+     "children_recognised": 0.535,
+     "women_wrongly_shown_to_men": 0.0246,
+     "men_wrongly_shown_to_women": 0.0296,
+     "unsure_share": 0.2155
+    },
+    {
+     "child_t": 0.9,
+     "gender_t": 0.9,
+     "adults_wrongly_shown_as_children": 0.0038,
+     "children_recognised": 0.535,
+     "women_wrongly_shown_to_men": 0.016,
+     "men_wrongly_shown_to_women": 0.0202,
+     "unsure_share": 0.2765
+    },
+    {
+     "child_t": 0.95,
+     "gender_t": 0.7,
+     "adults_wrongly_shown_as_children": 0.0005,
+     "children_recognised": 0.2804,
+     "women_wrongly_shown_to_men": 0.0502,
+     "men_wrongly_shown_to_women": 0.0562,
+     "unsure_share": 0.1089
+    },
+    {
+     "child_t": 0.95,
+     "gender_t": 0.8,
+     "adults_wrongly_shown_as_children": 0.0005,
+     "children_recognised": 0.2804,
+     "women_wrongly_shown_to_men": 0.0344,
+     "men_wrongly_shown_to_women": 0.0373,
+     "unsure_share": 0.1765
+    },
+    {
+     "child_t": 0.95,
+     "gender_t": 0.85,
+     "adults_wrongly_shown_as_children": 0.0005,
+     "children_recognised": 0.2804,
+     "women_wrongly_shown_to_men": 0.0247,
+     "men_wrongly_shown_to_women": 0.0297,
+     "unsure_share": 0.2222
+    },
+    {
+     "child_t": 0.95,
+     "gender_t": 0.9,
+     "adults_wrongly_shown_as_children": 0.0005,
+     "children_recognised": 0.2804,
+     "women_wrongly_shown_to_men": 0.016,
+     "men_wrongly_shown_to_women": 0.0203,
+     "unsure_share": 0.2854
+    }
+   ],
+   "men_covered": {
+    "faces": {
+     "n_men": 4928,
+     "n_women": 4471,
+     "at_2pct_women_shown": 0.136,
+     "at_5pct_women_shown": 0.0536
+    },
+    "bodies": {
+     "n_men": 4000,
+     "n_women": 2736,
+     "at_2pct_women_shown": 0.5012,
+     "at_5pct_women_shown": 0.3665
+    },
+    "all": {
+     "n_men": 8928,
+     "n_women": 7207,
+     "at_2pct_women_shown": 0.2894,
+     "at_5pct_women_shown": 0.1728
+    },
+    "hard": {
+     "n_men": 3860,
+     "n_women": 2799,
+     "at_2pct_women_shown": 0.4308,
+     "at_5pct_women_shown": 0.2803
+    },
+    "hard_dark": {
+     "n_men": 1051,
+     "n_women": 945,
+     "at_2pct_women_shown": 0.2788,
+     "at_5pct_women_shown": 0.1618
+    },
+    "hard_occluded_or_cut": {
+     "n_men": 3092,
+     "n_women": 2046,
+     "at_2pct_women_shown": 0.5553,
+     "at_5pct_women_shown": 0.3629
+    },
+    "hard_small": {
+     "n_men": 418,
+     "n_women": 139,
+     "at_2pct_women_shown": 0.4689,
+     "at_5pct_women_shown": 0.3684
+    }
+   },
+   "gender_accuracy_by_race": {
+    "East Asian": 0.9329,
+    "White": 0.9396,
+    "Latino_Hispanic": 0.9489,
+    "Southeast Asian": 0.9293,
+    "Black": 0.9087,
+    "Indian": 0.9604,
+    "Middle Eastern": 0.9603
+   },
+   "params": 1522981,
+   "size_bytes.fp32": 6102573,
+   "max_diff.fp32": 2.682209014892578e-06,
+   "size_bytes.fp16": 3079809,
+   "men_covered.fp16": {
+    "faces": {
+     "n_men": 4928,
+     "n_women": 4471,
+     "at_2pct_women_shown": 0.1353,
+     "at_5pct_women_shown": 0.0534
+    },
+    "bodies": {
+     "n_men": 4000,
+     "n_women": 2736,
+     "at_2pct_women_shown": 0.5048,
+     "at_5pct_women_shown": 0.3658
+    },
+    "all": {
+     "n_men": 8928,
+     "n_women": 7207,
+     "at_2pct_women_shown": 0.2889,
+     "at_5pct_women_shown": 0.1731
+    },
+    "hard": {
+     "n_men": 3860,
+     "n_women": 2799,
+     "at_2pct_women_shown": 0.4293,
+     "at_5pct_women_shown": 0.2855
+    },
+    "hard_dark": {
+     "n_men": 1051,
+     "n_women": 945,
+     "at_2pct_women_shown": 0.2788,
+     "at_5pct_women_shown": 0.1608
+    },
+    "hard_occluded_or_cut": {
+     "n_men": 3092,
+     "n_women": 2046,
+     "at_2pct_women_shown": 0.5543,
+     "at_5pct_women_shown": 0.3629
+    },
+    "hard_small": {
+     "n_men": 418,
+     "n_women": 139,
+     "at_2pct_women_shown": 0.4689,
+     "at_5pct_women_shown": 0.3756
+    }
+   },
+   "max_diff.fp16": 0.004123777151107788,
+   "size_bytes.int8": 1859174,
+   "men_covered.int8": {
+    "faces": {
+     "n_men": 4928,
+     "n_women": 4471,
+     "at_2pct_women_shown": 0.9562,
+     "at_5pct_women_shown": 0.9138
+    },
+    "bodies": {
+     "n_men": 4000,
+     "n_women": 2736,
+     "at_2pct_women_shown": 0.972,
+     "at_5pct_women_shown": 0.9305
+    },
+    "all": {
+     "n_men": 8928,
+     "n_women": 7207,
+     "at_2pct_women_shown": 0.9643,
+     "at_5pct_women_shown": 0.92
+    },
+    "hard": {
+     "n_men": 3860,
+     "n_women": 2799,
+     "at_2pct_women_shown": 0.9782,
+     "at_5pct_women_shown": 0.9402
+    },
+    "hard_dark": {
+     "n_men": 1051,
+     "n_women": 945,
+     "at_2pct_women_shown": 0.9743,
+     "at_5pct_women_shown": 0.9353
+    },
+    "hard_occluded_or_cut": {
+     "n_men": 3092,
+     "n_women": 2046,
+     "at_2pct_women_shown": 0.9696,
+     "at_5pct_women_shown": 0.9253
+    },
+    "hard_small": {
+     "n_men": 418,
+     "n_women": 139,
+     "at_2pct_women_shown": 0.9641,
+     "at_5pct_women_shown": 0.878
+    }
+   },
+   "max_diff.int8": 0.8627235889434814
+  },
+  "mnv3_large": {
+   "n_test": 19191,
+   "accuracy_faces": 0.8989410261091838,
+   "confusion_faces": [
+    [
+     4466,
+     171,
+     271,
+     20,
+     0
+    ],
+    [
+     96,
+     4055,
+     37,
+     283,
+     0
+    ],
+    [
+     37,
+     7,
+     747,
+     73,
+     0
+    ],
+    [
+     4,
+     45,
+     63,
+     579,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "accuracy_bodies": 0.8828456962486342,
+   "confusion_bodies": [
+    [
+     3505,
+     474,
+     0,
+     0,
+     21
+    ],
+    [
+     285,
+     2426,
+     0,
+     1,
+     24
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     82,
+     78,
+     0,
+     0,
+     1341
+    ]
+   ],
+   "accuracy_all": 0.8920327236725548,
+   "confusion_all": [
+    [
+     7971,
+     645,
+     271,
+     20,
+     21
+    ],
+    [
+     381,
+     6481,
+     37,
+     284,
+     24
+    ],
+    [
+     37,
+     7,
+     747,
+     73,
+     0
+    ],
+    [
+     4,
+     45,
+     63,
+     579,
+     0
+    ],
+    [
+     82,
+     78,
+     0,
+     0,
+     1341
+    ]
+   ],
+   "gender_accuracy_faces": 0.9572758809567281,
+   "gender_accuracy_bodies": 0.8839073634204275,
+   "other_at_0.5": {
+    "non_people_recognised": 0.8774,
+    "people_called_other": 0.002,
+    "women_called_other": 0.0028
+   },
+   "other_at_0.6": {
+    "non_people_recognised": 0.8554,
+    "people_called_other": 0.0016,
+    "women_called_other": 0.0024
+   },
+   "other_at_0.7": {
+    "non_people_recognised": 0.8348,
+    "people_called_other": 0.0011,
+    "women_called_other": 0.0018
+   },
+   "other_at_0.8": {
+    "non_people_recognised": 0.7881,
+    "people_called_other": 0.0005,
+    "women_called_other": 0.0008
+   },
+   "gender_accuracy_small_faces": 0.9459558152273142,
+   "gender_accuracy_small_bodies": 0.8671318289786223,
+   "small_bodies_men_blurred_at_0.85": 0.405,
+   "small_bodies_women_passing_at_0.85": 0.027,
+   "safety": [
+    {
+     "child_t": 0.8,
+     "gender_t": 0.7,
+     "adults_wrongly_shown_as_children": 0.0117,
+     "children_recognised": 0.7775,
+     "women_wrongly_shown_to_men": 0.0319,
+     "men_wrongly_shown_to_women": 0.0427,
+     "unsure_share": 0.0757
+    },
+    {
+     "child_t": 0.8,
+     "gender_t": 0.8,
+     "adults_wrongly_shown_as_children": 0.0117,
+     "children_recognised": 0.7775,
+     "women_wrongly_shown_to_men": 0.0214,
+     "men_wrongly_shown_to_women": 0.0279,
+     "unsure_share": 0.1262
+    },
+    {
+     "child_t": 0.8,
+     "gender_t": 0.85,
+     "adults_wrongly_shown_as_children": 0.0117,
+     "children_recognised": 0.7775,
+     "women_wrongly_shown_to_men": 0.0157,
+     "men_wrongly_shown_to_women": 0.0224,
+     "unsure_share": 0.1591
+    },
+    {
+     "child_t": 0.8,
+     "gender_t": 0.9,
+     "adults_wrongly_shown_as_children": 0.0117,
+     "children_recognised": 0.7775,
+     "women_wrongly_shown_to_men": 0.0103,
+     "men_wrongly_shown_to_women": 0.0168,
+     "unsure_share": 0.2057
+    },
+    {
+     "child_t": 0.9,
+     "gender_t": 0.7,
+     "adults_wrongly_shown_as_children": 0.0043,
+     "children_recognised": 0.5775,
+     "women_wrongly_shown_to_men": 0.0329,
+     "men_wrongly_shown_to_women": 0.0431,
+     "unsure_share": 0.0778
+    },
+    {
+     "child_t": 0.9,
+     "gender_t": 0.8,
+     "adults_wrongly_shown_as_children": 0.0043,
+     "children_recognised": 0.5775,
+     "women_wrongly_shown_to_men": 0.0221,
+     "men_wrongly_shown_to_women": 0.0282,
+     "unsure_share": 0.1303
+    },
+    {
+     "child_t": 0.9,
+     "gender_t": 0.85,
+     "adults_wrongly_shown_as_children": 0.0043,
+     "children_recognised": 0.5775,
+     "women_wrongly_shown_to_men": 0.0162,
+     "men_wrongly_shown_to_women": 0.0227,
+     "unsure_share": 0.1648
+    },
+    {
+     "child_t": 0.9,
+     "gender_t": 0.9,
+     "adults_wrongly_shown_as_children": 0.0043,
+     "children_recognised": 0.5775,
+     "women_wrongly_shown_to_men": 0.0105,
+     "men_wrongly_shown_to_women": 0.0169,
+     "unsure_share": 0.213
+    },
+    {
+     "child_t": 0.95,
+     "gender_t": 0.7,
+     "adults_wrongly_shown_as_children": 0.0011,
+     "children_recognised": 0.3183,
+     "women_wrongly_shown_to_men": 0.033,
+     "men_wrongly_shown_to_women": 0.0432,
+     "unsure_share": 0.0801
+    },
+    {
+     "child_t": 0.95,
+     "gender_t": 0.8,
+     "adults_wrongly_shown_as_children": 0.0011,
+     "children_recognised": 0.3183,
+     "women_wrongly_shown_to_men": 0.0222,
+     "men_wrongly_shown_to_women": 0.0283,
+     "unsure_share": 0.1339
+    },
+    {
+     "child_t": 0.95,
+     "gender_t": 0.85,
+     "adults_wrongly_shown_as_children": 0.0011,
+     "children_recognised": 0.3183,
+     "women_wrongly_shown_to_men": 0.0164,
+     "men_wrongly_shown_to_women": 0.0228,
+     "unsure_share": 0.1699
+    },
+    {
+     "child_t": 0.95,
+     "gender_t": 0.9,
+     "adults_wrongly_shown_as_children": 0.0011,
+     "children_recognised": 0.3183,
+     "women_wrongly_shown_to_men": 0.0107,
+     "men_wrongly_shown_to_women": 0.017,
+     "unsure_share": 0.2205
+    }
+   ],
+   "men_covered": {
+    "faces": {
+     "n_men": 4928,
+     "n_women": 4471,
+     "at_2pct_women_shown": 0.067,
+     "at_5pct_women_shown": 0.027
+    },
+    "bodies": {
+     "n_men": 4000,
+     "n_women": 2736,
+     "at_2pct_women_shown": 0.3715,
+     "at_5pct_women_shown": 0.2402
+    },
+    "all": {
+     "n_men": 8928,
+     "n_women": 7207,
+     "at_2pct_women_shown": 0.1896,
+     "at_5pct_women_shown": 0.0867
+    },
+    "hard": {
+     "n_men": 3860,
+     "n_women": 2799,
+     "at_2pct_women_shown": 0.3109,
+     "at_5pct_women_shown": 0.187
+    },
+    "hard_dark": {
+     "n_men": 1051,
+     "n_women": 945,
+     "at_2pct_women_shown": 0.176,
+     "at_5pct_women_shown": 0.1056
+    },
+    "hard_occluded_or_cut": {
+     "n_men": 3092,
+     "n_women": 2046,
+     "at_2pct_women_shown": 0.3739,
+     "at_5pct_women_shown": 0.2474
+    },
+    "hard_small": {
+     "n_men": 418,
+     "n_women": 139,
+     "at_2pct_women_shown": 0.3493,
+     "at_5pct_women_shown": 0.2919
+    }
+   },
+   "gender_accuracy_by_race": {
+    "East Asian": 0.9561,
+    "White": 0.9506,
+    "Latino_Hispanic": 0.9636,
+    "Southeast Asian": 0.9484,
+    "Black": 0.9383,
+    "Indian": 0.9756,
+    "Middle Eastern": 0.9735
+   },
+   "params": 4208437,
+   "size_bytes.fp32": 16824882,
+   "max_diff.fp32": 1.1622905731201172e-06,
+   "size_bytes.fp16": 8445072,
+   "men_covered.fp16": {
+    "faces": {
+     "n_men": 4928,
+     "n_women": 4471,
+     "at_2pct_women_shown": 0.0666,
+     "at_5pct_women_shown": 0.027
+    },
+    "bodies": {
+     "n_men": 4000,
+     "n_women": 2736,
+     "at_2pct_women_shown": 0.3705,
+     "at_5pct_women_shown": 0.2412
+    },
+    "all": {
+     "n_men": 8928,
+     "n_women": 7207,
+     "at_2pct_women_shown": 0.1901,
+     "at_5pct_women_shown": 0.0869
+    },
+    "hard": {
+     "n_men": 3860,
+     "n_women": 2799,
+     "at_2pct_women_shown": 0.3135,
+     "at_5pct_women_shown": 0.1863
+    },
+    "hard_dark": {
+     "n_men": 1051,
+     "n_women": 945,
+     "at_2pct_women_shown": 0.176,
+     "at_5pct_women_shown": 0.1066
+    },
+    "hard_occluded_or_cut": {
+     "n_men": 3092,
+     "n_women": 2046,
+     "at_2pct_women_shown": 0.3742,
+     "at_5pct_women_shown": 0.2481
+    },
+    "hard_small": {
+     "n_men": 418,
+     "n_women": 139,
+     "at_2pct_women_shown": 0.3517,
+     "at_5pct_women_shown": 0.2799
+    }
+   },
+   "max_diff.fp16": 0.0040433406829833984,
+   "size_bytes.int8": 4698984,
+   "men_covered.int8": {
+    "faces": {
+     "n_men": 4928,
+     "n_women": 4471,
+     "at_2pct_women_shown": 0.2453,
+     "at_5pct_women_shown": 0.1398
+    },
+    "bodies": {
+     "n_men": 4000,
+     "n_women": 2736,
+     "at_2pct_women_shown": 0.6292,
+     "at_5pct_women_shown": 0.4555
+    },
+    "all": {
+     "n_men": 8928,
+     "n_women": 7207,
+     "at_2pct_women_shown": 0.4172,
+     "at_5pct_women_shown": 0.2755
+    },
+    "hard": {
+     "n_men": 3860,
+     "n_women": 2799,
+     "at_2pct_women_shown": 0.5562,
+     "at_5pct_women_shown": 0.4039
+    },
+    "hard_dark": {
+     "n_men": 1051,
+     "n_women": 945,
+     "at_2pct_women_shown": 0.3701,
+     "at_5pct_women_shown": 0.2464
+    },
+    "hard_occluded_or_cut": {
+     "n_men": 3092,
+     "n_women": 2046,
+     "at_2pct_women_shown": 0.6158,
+     "at_5pct_women_shown": 0.4505
+    },
+    "hard_small": {
+     "n_men": 418,
+     "n_women": 139,
+     "at_2pct_women_shown": 0.8325,
+     "at_5pct_women_shown": 0.634
+    }
+   },
+   "max_diff.int8": 0.8410311937332153
+  },
+  "effnet_lite0": {
+   "n_test": 19191,
+   "accuracy_faces": 0.902683951068103,
+   "confusion_faces": [
+    [
+     4494,
+     165,
+     254,
+     15,
+     0
+    ],
+    [
+     106,
+     4065,
+     50,
+     250,
+     0
+    ],
+    [
+     28,
+     7,
+     776,
+     53,
+     0
+    ],
+    [
+     6,
+     49,
+     83,
+     553,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "accuracy_bodies": 0.8750758771397353,
+   "confusion_bodies": [
+    [
+     3477,
+     496,
+     0,
+     0,
+     27
+    ],
+    [
+     318,
+     2393,
+     1,
+     0,
+     24
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     90,
+     73,
+     0,
+     0,
+     1338
+    ]
+   ],
+   "accuracy_all": 0.8908342452191131,
+   "confusion_all": [
+    [
+     7971,
+     661,
+     254,
+     15,
+     27
+    ],
+    [
+     424,
+     6458,
+     51,
+     250,
+     24
+    ],
+    [
+     28,
+     7,
+     776,
+     53,
+     0
+    ],
+    [
+     6,
+     49,
+     83,
+     553,
+     0
+    ],
+    [
+     90,
+     73,
+     0,
+     0,
+     1338
+    ]
+   ],
+   "gender_accuracy_faces": 0.9551761913456271,
+   "gender_accuracy_bodies": 0.8755938242280285,
+   "other_at_0.5": {
+    "non_people_recognised": 0.8754,
+    "people_called_other": 0.0019,
+    "women_called_other": 0.0024
+   },
+   "other_at_0.6": {
+    "non_people_recognised": 0.8621,
+    "people_called_other": 0.0014,
+    "women_called_other": 0.0019
+   },
+   "other_at_0.7": {
+    "non_people_recognised": 0.8361,
+    "people_called_other": 0.001,
+    "women_called_other": 0.0014
+   },
+   "other_at_0.8": {
+    "non_people_recognised": 0.7915,
+    "people_called_other": 0.0007,
+    "women_called_other": 0.0008
+   },
+   "gender_accuracy_small_faces": 0.947690341427789,
+   "gender_accuracy_small_bodies": 0.8592636579572447,
+   "small_bodies_men_blurred_at_0.85": 0.3975,
+   "small_bodies_women_passing_at_0.85": 0.0314,
+   "safety": [
+    {
+     "child_t": 0.8,
+     "gender_t": 0.7,
+     "adults_wrongly_shown_as_children": 0.0119,
+     "children_recognised": 0.7633,
+     "women_wrongly_shown_to_men": 0.0362,
+     "men_wrongly_shown_to_women": 0.0425,
+     "unsure_share": 0.0742
+    },
+    {
+     "child_t": 0.8,
+     "gender_t": 0.8,
+     "adults_wrongly_shown_as_children": 0.0119,
+     "children_recognised": 0.7633,
+     "women_wrongly_shown_to_men": 0.0229,
+     "men_wrongly_shown_to_women": 0.0293,
+     "unsure_share": 0.1261
+    },
+    {
+     "child_t": 0.8,
+     "gender_t": 0.85,
+     "adults_wrongly_shown_as_children": 0.0119,
+     "children_recognised": 0.7633,
+     "women_wrongly_shown_to_men": 0.0158,
+     "men_wrongly_shown_to_women": 0.0243,
+     "unsure_share": 0.1608
+    },
+    {
+     "child_t": 0.8,
+     "gender_t": 0.9,
+     "adults_wrongly_shown_as_children": 0.0119,
+     "children_recognised": 0.7633,
+     "women_wrongly_shown_to_men": 0.0103,
+     "men_wrongly_shown_to_women": 0.0169,
+     "unsure_share": 0.2133
+    },
+    {
+     "child_t": 0.9,
+     "gender_t": 0.7,
+     "adults_wrongly_shown_as_children": 0.0032,
+     "children_recognised": 0.5633,
+     "women_wrongly_shown_to_men": 0.0372,
+     "men_wrongly_shown_to_women": 0.0426,
+     "unsure_share": 0.0769
+    },
+    {
+     "child_t": 0.9,
+     "gender_t": 0.8,
+     "adults_wrongly_shown_as_children": 0.0032,
+     "children_recognised": 0.5633,
+     "women_wrongly_shown_to_men": 0.0234,
+     "men_wrongly_shown_to_women": 0.0295,
+     "unsure_share": 0.1304
+    },
+    {
+     "child_t": 0.9,
+     "gender_t": 0.85,
+     "adults_wrongly_shown_as_children": 0.0032,
+     "children_recognised": 0.5633,
+     "women_wrongly_shown_to_men": 0.0164,
+     "men_wrongly_shown_to_women": 0.0244,
+     "unsure_share": 0.1662
+    },
+    {
+     "child_t": 0.9,
+     "gender_t": 0.9,
+     "adults_wrongly_shown_as_children": 0.0032,
+     "children_recognised": 0.5633,
+     "women_wrongly_shown_to_men": 0.0107,
+     "men_wrongly_shown_to_women": 0.017,
+     "unsure_share": 0.2205
+    },
+    {
+     "child_t": 0.95,
+     "gender_t": 0.7,
+     "adults_wrongly_shown_as_children": 0.0007,
+     "children_recognised": 0.3068,
+     "women_wrongly_shown_to_men": 0.0376,
+     "men_wrongly_shown_to_women": 0.0427,
+     "unsure_share": 0.0792
+    },
+    {
+     "child_t": 0.95,
+     "gender_t": 0.8,
+     "adults_wrongly_shown_as_children": 0.0007,
+     "children_recognised": 0.3068,
+     "women_wrongly_shown_to_men": 0.0237,
+     "men_wrongly_shown_to_women": 0.0296,
+     "unsure_share": 0.1348
+    },
+    {
+     "child_t": 0.95,
+     "gender_t": 0.85,
+     "adults_wrongly_shown_as_children": 0.0007,
+     "children_recognised": 0.3068,
+     "women_wrongly_shown_to_men": 0.0167,
+     "men_wrongly_shown_to_women": 0.0245,
+     "unsure_share": 0.172
+    },
+    {
+     "child_t": 0.95,
+     "gender_t": 0.9,
+     "adults_wrongly_shown_as_children": 0.0007,
+     "children_recognised": 0.3068,
+     "women_wrongly_shown_to_men": 0.011,
+     "men_wrongly_shown_to_women": 0.0171,
+     "unsure_share": 0.228
+    }
+   ],
+   "men_covered": {
+    "faces": {
+     "n_men": 4928,
+     "n_women": 4471,
+     "at_2pct_women_shown": 0.0631,
+     "at_5pct_women_shown": 0.025
+    },
+    "bodies": {
+     "n_men": 4000,
+     "n_women": 2736,
+     "at_2pct_women_shown": 0.3987,
+     "at_5pct_women_shown": 0.2622
+    },
+    "all": {
+     "n_men": 8928,
+     "n_women": 7207,
+     "at_2pct_women_shown": 0.1913,
+     "at_5pct_women_shown": 0.1035
+    },
+    "hard": {
+     "n_men": 3860,
+     "n_women": 2799,
+     "at_2pct_women_shown": 0.3288,
+     "at_5pct_women_shown": 0.207
+    },
+    "hard_dark": {
+     "n_men": 1051,
+     "n_women": 945,
+     "at_2pct_women_shown": 0.215,
+     "at_5pct_women_shown": 0.1113
+    },
+    "hard_occluded_or_cut": {
+     "n_men": 3092,
+     "n_women": 2046,
+     "at_2pct_women_shown": 0.4023,
+     "at_5pct_women_shown": 0.2636
+    },
+    "hard_small": {
+     "n_men": 418,
+     "n_women": 139,
+     "at_2pct_women_shown": 0.3971,
+     "at_5pct_women_shown": 0.2464
+    }
+   },
+   "gender_accuracy_by_race": {
+    "East Asian": 0.949,
+    "White": 0.9535,
+    "Latino_Hispanic": 0.963,
+    "Southeast Asian": 0.9484,
+    "Black": 0.9312,
+    "Indian": 0.9703,
+    "Middle Eastern": 0.9752
+   },
+   "params": 3377413,
+   "size_bytes.fp32": 13482944,
+   "max_diff.fp32": 1.7881393432617188e-06,
+   "size_bytes.fp16": 6791264,
+   "men_covered.fp16": {
+    "faces": {
+     "n_men": 4928,
+     "n_women": 4471,
+     "at_2pct_women_shown": 0.0625,
+     "at_5pct_women_shown": 0.025
+    },
+    "bodies": {
+     "n_men": 4000,
+     "n_women": 2736,
+     "at_2pct_women_shown": 0.3975,
+     "at_5pct_women_shown": 0.2615
+    },
+    "all": {
+     "n_men": 8928,
+     "n_women": 7207,
+     "at_2pct_women_shown": 0.1911,
+     "at_5pct_women_shown": 0.1038
+    },
+    "hard": {
+     "n_men": 3860,
+     "n_women": 2799,
+     "at_2pct_women_shown": 0.328,
+     "at_5pct_women_shown": 0.206
+    },
+    "hard_dark": {
+     "n_men": 1051,
+     "n_women": 945,
+     "at_2pct_women_shown": 0.215,
+     "at_5pct_women_shown": 0.1094
+    },
+    "hard_occluded_or_cut": {
+     "n_men": 3092,
+     "n_women": 2046,
+     "at_2pct_women_shown": 0.402,
+     "at_5pct_women_shown": 0.2626
+    },
+    "hard_small": {
+     "n_men": 418,
+     "n_women": 139,
+     "at_2pct_women_shown": 0.3971,
+     "at_5pct_women_shown": 0.2488
+    }
+   },
+   "max_diff.fp16": 0.004917025566101074,
+   "size_bytes.int8": 3853361,
+   "men_covered.int8": {
+    "faces": {
+     "n_men": 4928,
+     "n_women": 4471,
+     "at_2pct_women_shown": 0.0584,
+     "at_5pct_women_shown": 0.0272
+    },
+    "bodies": {
+     "n_men": 4000,
+     "n_women": 2736,
+     "at_2pct_women_shown": 0.429,
+     "at_5pct_women_shown": 0.267
+    },
+    "all": {
+     "n_men": 8928,
+     "n_women": 7207,
+     "at_2pct_women_shown": 0.2055,
+     "at_5pct_women_shown": 0.1092
+    },
+    "hard": {
+     "n_men": 3860,
+     "n_women": 2799,
+     "at_2pct_women_shown": 0.3459,
+     "at_5pct_women_shown": 0.208
+    },
+    "hard_dark": {
+     "n_men": 1051,
+     "n_women": 945,
+     "at_2pct_women_shown": 0.2322,
+     "at_5pct_women_shown": 0.1094
+    },
+    "hard_occluded_or_cut": {
+     "n_men": 3092,
+     "n_women": 2046,
+     "at_2pct_women_shown": 0.4253,
+     "at_5pct_women_shown": 0.2633
+    },
+    "hard_small": {
+     "n_men": 418,
+     "n_women": 139,
+     "at_2pct_women_shown": 0.433,
+     "at_5pct_women_shown": 0.2775
+    }
+   },
+   "max_diff.int8": 0.658342719078064
+  }
+ },
+ "labels": [
+  "man",
+  "woman",
+  "boy",
+  "girl",
+  "other"
+ ],
+ "input": "1x3x224x224, RGB, padded to square, resized, ImageNet mean/std; outputs man, woman, boy, girl, other",
+ "reid": "gender_age_<student>_reid.onnx: same input; outputs probs and 'embedding' (L2-normalised backbone features)"
+}

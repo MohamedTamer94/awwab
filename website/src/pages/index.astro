@@ -1,0 +1,336 @@
+---
+import Base from '../layouts/Base.astro';
+import Rings from '../components/Rings.astro';
+import Screen from '../components/Screen.astro';
+import DownloadCta from '../components/DownloadCta.astro';
+import Icon from '../components/Icon.astro';
+import { SITE_URL, MIN_ANDROID, REPO, withBase } from '../site';
+
+import home from '../assets/screens/home.webp';
+import homeNight from '../assets/screens/home_night.webp';
+import journeyNight from '../assets/screens/journey_night.webp';
+import browser from '../assets/screens/browser.webp';
+import guard from '../assets/screens/guard.webp';
+import protect from '../assets/screens/protect.webp';
+import settings from '../assets/screens/settings.webp';
+
+const layerText = [
+  {
+    name: 'المتصفح',
+    title: 'متصفح نظيف من الداخل',
+    body: 'متصفح أوّاب مبني على محرّك فايرفوكس، ومعه مانع إعلانات. يطمس الصور الفاضحة على الهاتف نفسه قبل أن تُرى، ويمكنه أن يغلق المتصفحات الأخرى لتبقى الصفحات كلها تحت الفلتر.',
+    screen: browser,
+    alt: 'الصفحة الرئيسية لمتصفح أوّاب: شريط بحث، واختصارات للقرآن الكريم والدرر السنية، وآية من سورة النور',
+  },
+  {
+    name: 'الحارس',
+    title: 'حارس يرى ما تُخفيه التطبيقات',
+    body: 'خدمة إمكانية الوصول في أوّاب تغلق الشاشة حين تُكتب كلمة فاحشة في بحث أي تطبيق، وتحجب المقاطع القصيرة في يوتيوب وريلز إنستغرام، وتمنع التطبيقات التي تختار حجبها. لا يُحفظ شيء مما تكتبه.',
+    screen: guard,
+    alt: 'صفحة الحجب في أوّاب: آية من سورة النور، وسؤال «تركتها لله؟» وزر «نعم، تركتها لله»',
+  },
+  {
+    name: 'فلتر الشبكة',
+    title: 'فلتر شبكة على الهاتف نفسه',
+    body: 'شبكة VPN محلية لا تمرّ عبر أي خادم لنا. تحجب قرابة ٩٥ ألف نطاق، بين مواقع إباحية وخدمات تجاوز الحجب، وتفرض البحث الآمن في جوجل ويوتيوب وبينج، ثم تسأل خوادم DNS عائلية. تطبيقات البنوك والحكومة تبقى خارجها إن شئت.',
+    screen: protect,
+    alt: 'شاشة تفعيل الحماية: فلتر الشبكة والحارس ومنع الحذف والبطارية والتنبيهات',
+  },
+  {
+    name: 'الحصن',
+    title: 'الحصن: أقوى قفل، باختيارك',
+    body: 'وضع اختياري يجعل أوّاب مالك الجهاز، فلا وضع آمن ولا إعادة ضبط مصنع ولا تعديل لإعدادات VPN. يُعدّ مرة واحدة من حاسوب أو من الهاتف نفسه، والخروج منه ممكن بعد مهلة التراجع.',
+    screen: settings,
+    alt: 'إعدادات الحماية في أوّاب: مستويات أساسي وموصى به وصارم، والحصن، وحجب التطبيقات، ومهلة التراجع',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'أوّاب',
+    alternateName: 'Awwab',
+    url: `${SITE_URL}/`,
+    inLanguage: 'ar',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'MobileApplication',
+    name: 'أوّاب',
+    alternateName: 'Awwab',
+    description: 'تطبيق أندرويد مجاني ومفتوح المصدر يحجب المحتوى الإباحي على الهاتف ويعين على التعافي منه بطريقة إسلامية، بلا حساب ولا تتبّع.',
+    operatingSystem: `Android ${MIN_ANDROID}.0+`,
+    applicationCategory: 'SecurityApplication',
+    inLanguage: 'ar',
+    isAccessibleForFree: true,
+    license: 'https://www.gnu.org/licenses/gpl-3.0.html',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    url: `${SITE_URL}/`,
+    downloadUrl: `${SITE_URL}/download/`,
+    image: `${SITE_URL}/og/awwab.png`,
+  },
+];
+---
+<Base
+  bareTitle
+  title="أوّاب: حجب المواقع الإباحية على أندرويد، مجانًا وبلا تتبّع"
+  description="أوّاب تطبيق أندرويد مجاني ومفتوح المصدر يحجب المحتوى الإباحي في المتصفحات والتطبيقات، ويعين على تركه بطريقة إسلامية. بلا حساب، وبياناتك لا تغادر هاتفك."
+  path="/"
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1>حماية الهاتف من المحتوى الإباحي، مجانًا وبلا تتبّع</h1>
+        <p class="lead">أربع طبقات تعمل معًا على هاتف أندرويد: فلتر للشبكة، وحارس للتطبيقات، ومتصفح نظيف، وحصن يمنع التحايل عليها. كل ذلك على الهاتف وحده، بلا حساب ولا خادم.</p>
+        <DownloadCta />
+      </div>
+      <div class="hero-stage">
+        <Rings animate>
+          <Screen src={home} dark={homeNight} eager sizes="(max-width: 860px) 38vw, 280px"
+            alt="الشاشة الرئيسية في أوّاب: شارة «محمي»، وحديقة شجرتها مثمرة في اليوم ٩٠، وزر «أحتاج مساعدة الآن»" />
+        </Rings>
+      </div>
+    </div>
+  </section>
+
+  <section id="protection" class="section layers" aria-labelledby="layers-h">
+    <div class="wrap">
+      <header class="layers-head">
+        <h2 id="layers-h">كل طبقة تسدّ بابًا لا تسدّه الأخرى</h2>
+        <p class="lead">المواقع وحدها لم تعد الباب الوحيد. المقاطع القصيرة، والبحث داخل التطبيقات، والمتصفحات الكثيرة، ومحاولة إيقاف الحماية في لحظة ضعف: لكلٍّ منها طبقة.</p>
+      </header>
+      <div class="layers-grid">
+        <div class="layers-stage" aria-hidden="true">
+          <Rings id="layer-rings">
+            <div class="stack">
+              {layerText.map((l, i) => (
+                <Screen class={`stack-${i + 1}`} src={l.screen} alt="" sizes="200px" />
+              ))}
+            </div>
+          </Rings>
+        </div>
+        <ol class="layer-list">
+          {layerText.map((l, i) => (
+            <li class="layer" data-layer={i + 1}>
+              <h3>{l.title}</h3>
+              <p>{l.body}</p>
+              <Screen class="inline-screen" src={l.screen} alt={l.alt} sizes="62vw" />
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section leaving" aria-labelledby="leaving-h">
+    <div class="wrap leaving-grid">
+      <div>
+        <h2 id="leaving-h">الخروج ممكن دائمًا، لكن ليس في لحظة ضعف</h2>
+        <p class="lead">أوّاب لا يحبسك. لكنه يعرف أن قرار الإيقاف كثيرًا ما يأتي في أسوأ ساعة.</p>
+      </div>
+      <dl class="rules">
+        <div><dt><Icon name="shield" />التشغيل فوري</dt><dd>أي حماية تُشغَّل تعمل في اللحظة نفسها.</dd></div>
+        <div><dt><Icon name="clock" />الإيقاف ينتظر</dt><dd>إيقاف الحماية ينتظر مهلة تختارها عند الإعداد: ٢٤ أو ٤٨ أو ٧٢ ساعة، ويمكن زيادتها لا تقصيرها. وإيقاف أي حجب داخل التطبيقات ينتظر ٢٤ ساعة. المهلة تُقاس بزمن تشغيل الهاتف، فلا يختصرها تغيير الساعة ولا إعادة التشغيل.</dd></div>
+        <div><dt><Icon name="check" />والطلب يُلغى</dt><dd>إن مرّت الساعة الصعبة، ألغِ الطلب بضغطة، وتبقى الحماية كما هي.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section night" aria-labelledby="night-h">
+    <div class="wrap night-grid">
+      <div class="night-text">
+        <h2 id="night-h">ولمن يريد أن يترك، رفيقٌ لا يفضح</h2>
+        <p class="lead">الحجب يغلق الأبواب، والتعافي يحتاج أكثر من ذلك. في أوّاب نصف ثانٍ هادئ، لا يراه أحد غيرك.</p>
+        <dl class="recovery">
+          <div><dt>حديقة تكبر</dt><dd>كل يوم نظيف يُنمي شجرتك، والتسبيح يغرس نخلًا، وكل رغبة تتركها لله زهرة.</dd></div>
+          <div><dt>«لحظة»</dt><dd>حين تشتد الرغبة: استعاذة، وتنفّس، وتغيير للمكان، وركوب للموجة حتى تنكسر. تصل إليها من الإعدادات السريعة أو من أداة على الشاشة الرئيسية دون فتح التطبيق.</dd></div>
+          <div><dt>«زلّت قدمي»</dt><dd>تبدأ بالرحمة لا باللوم. الزلّة تُوقف العدّ ولا تمحوه: ما بنيته محفوظ.</dd></div>
+          <div><dt>رحلة الأربعين</dt><dd>درس قصير كل يوم، ومتابعة صباحية ومسائية، وخريطة تكشف ما يسبق اللحظات الصعبة.</dd></div>
+          <div><dt>ليلٌ محمي</dt><dd>وضع للنوم يضع التطبيقات الخطرة خلف وقفة تسبيح، وشخص تثق به تتصل به بضغطة.</dd></div>
+        </dl>
+        <blockquote class="mercy">
+          <p class="ayah">﴿قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا﴾</p>
+          <cite class="ayah-ref">سورة الزمر، الآية ٥٣</cite>
+        </blockquote>
+      </div>
+      <div class="night-screens">
+        <Screen class="ns-1" src={homeNight} sizes="(max-width: 860px) 46vw, 260px"
+          alt="الشاشة الرئيسية في الوضع الليلي: حديقة اليوم ٩٠، وأيام طيبة وتسبيحات وزهرات وأوسمة" />
+        <Screen class="ns-2" src={journeyNight} sizes="(max-width: 860px) 46vw, 260px"
+          alt="تبويب الرحلة في الوضع الليلي: تقويم الشهر، والأوسمة، ورحلة الأربعين" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section sitr" aria-labelledby="sitr-h">
+    <div class="wrap sitr-grid">
+      <div>
+        <h2 id="sitr-h">سترٌ كامل: لا يعرف أحدٌ شيئًا</h2>
+        <p class="lead">لا حساب تنشئه، ولا خادم نملكه، ولا إحصاءات، ولا تقارير أعطال. النسخ الاحتياطي السحابي معطّل عمدًا. ما تكتبه في يومياتك يبقى في ملف على هاتفك.</p>
+        {REPO
+          ? <p class="muted">والشيفرة مفتوحة بترخيص GPL-3.0، فلا تحتاج أن تصدّقنا: <a href={`https://github.com/${REPO}`} rel="noopener">المصدر على GitHub</a>، ويمكن لأي مبرمج أن يتحقق.</p>
+          : <p class="muted">والشيفرة مرخّصة بـ GPL-3.0، وستُنشر كاملة مع الإصدار الأول، فلن تحتاج أن تصدّقنا: سيمكن لأي مبرمج أن يتحقق.</p>}
+        <a class="more" href={withBase('/privacy/')}>سياسة الخصوصية كاملة <Icon name="arrow" /></a>
+      </div>
+      <div class="netlist">
+        <h3>هذا كلّ ما يتصل به أوّاب بالإنترنت</h3>
+        <ul>
+          <li><strong>خوادم DNS العائلية</strong><span>CleanBrowsing، ثم Cloudflare for Families احتياطًا</span></li>
+          <li><strong>تحديث قوائم مانع الإعلانات</strong><span>قوائم uBlock Origin العامة</span></li>
+          <li><strong>نموذج فلتر الموسيقى</strong><span>مرة واحدة إن شغّلته، من Hugging Face، مع التحقق من بصمته</span></li>
+          <li><strong>التحديثات</strong><span>من GitHub مرة في اليوم، فقط إن وافقت</span></li>
+          <li><strong>الصفحات التي تفتحها أنت</strong><span>في المتصفح، كأي متصفح</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section parents-teaser" aria-labelledby="parents-h">
+    <div class="wrap parents-row">
+      <div>
+        <h2 id="parents-h">لهاتف ابنك أو ابنتك أيضًا</h2>
+        <p class="lead">مستوى «صارم» بضغطة، والحصن يمنع حذف التطبيق أو إعادة ضبط الهاتف. دليل خطوة بخطوة للأهل.</p>
+      </div>
+      <a class="btn btn-quiet" href={withBase('/parents/')}>دليل الأهل <Icon name="arrow" /></a>
+    </div>
+  </section>
+
+  <section class="section closing" aria-labelledby="close-h">
+    <div class="wrap closing-inner">
+      <Rings labels={false} class="closing-rings">
+        <svg class="closing-logo" viewBox="18 18 72 72" aria-hidden="true"><circle cx="54" cy="54" r="36" fill="#2f6b4f"/><path d="M68,38 A20,20 0 1,0 74,54" stroke="#f7f3ea" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M60,34 L70,36.5 L66,46" stroke="#f7f3ea" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M54,47 L56,52 L61,54 L56,56 L54,61 L52,56 L47,54 L52,52 Z" fill="#d9b26a"/></svg>
+      </Rings>
+      <h2 id="close-h">كلما رجعت، وجدته غفورًا</h2>
+      <p class="lead">أوّاب مجاني تمامًا، بلا إعلانات ولا اشتراك. ودليل التفعيل يرافقك خطوة بخطوة.</p>
+      <DownloadCta />
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Desktop only: as each layer's text passes the middle of the screen, light its ring and show its screen.
+  const rings = document.getElementById('layer-rings');
+  const items = document.querySelectorAll<HTMLElement>('.layer');
+  if (rings && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) rings.dataset.active = (e.target as HTMLElement).dataset.layer;
+      },
+      { rootMargin: '-45% 0px -45% 0px' },
+    );
+    items.forEach((el) => io.observe(el));
+  }
+</script>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    padding-block: clamp(40px, 6vw, 88px) clamp(56px, 7vw, 104px);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%232f6b4f' stroke-opacity='.05' stroke-width='1'%3E%3Cpath d='M48 14 58 38 82 48 58 58 48 82 38 58 14 48 38 38Z'/%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Cpath d='M48 14 82 48 48 82 14 48Z'/%3E%3Cpath d='M0 0 24 24M96 0 72 24M0 96 24 72M96 96 72 72'/%3E%3C/g%3E%3C/svg%3E");
+    border-bottom: 1px solid var(--line);
+  }
+  @media (prefers-color-scheme: dark) {
+    .hero { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23d9b26a' stroke-opacity='.06' stroke-width='1'%3E%3Cpath d='M48 14 58 38 82 48 58 58 48 82 38 58 14 48 38 38Z'/%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Cpath d='M48 14 82 48 48 82 14 48Z'/%3E%3Cpath d='M0 0 24 24M96 0 72 24M0 96 24 72M96 96 72 72'/%3E%3C/g%3E%3C/svg%3E"); }
+  }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(24px, 4vw, 64px); align-items: center; }
+  .hero-text h1 { max-width: 15ch; }
+  .hero-text .lead { max-width: 46ch; margin-bottom: 1.6em; }
+  .hero-stage { max-width: 680px; width: 100%; justify-self: center; }
+
+  /* Layers */
+  .layers-head { max-width: 62ch; margin-bottom: clamp(32px, 5vw, 64px); }
+  .layers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); }
+  .layers-stage { position: sticky; top: 104px; align-self: start; max-width: 480px; width: 100%; justify-self: center; order: 2; }
+  .stack { position: relative; aspect-ratio: 1080 / 2340; }
+  /* A solid frame sits under the stacked screens, so the device never goes translucent mid-swap. */
+  .stack { border-radius: 34px; background: #1b2420; box-shadow: 0 30px 60px -28px rgb(30 42 36 / 0.45); }
+  @media (prefers-color-scheme: dark) { .stack { background: #05090d; box-shadow: 0 30px 60px -28px rgb(0 0 0 / 0.8), 0 0 0 1px #24364a; } }
+  .stack :global(.phone) { position: absolute; inset: 0; opacity: 0; box-shadow: none; transition: opacity 450ms var(--ease-out); }
+  @media (prefers-reduced-motion: reduce) { .stack :global(.phone) { transition: none; } }
+  .layers-stage :global(.rings[data-active='0'] .stack-1),
+  .layers-stage :global(.rings[data-active='1'] .stack-1),
+  .layers-stage :global(.rings[data-active='2'] .stack-2),
+  .layers-stage :global(.rings[data-active='3'] .stack-3),
+  .layers-stage :global(.rings[data-active='4'] .stack-4) { opacity: 1; }
+  .layer-list { list-style: none; margin: 0; padding: 0; order: 1; }
+  .layer { min-height: min(62vh, 560px); display: flex; flex-direction: column; justify-content: center; padding-block: 24px; border-top: 1px solid var(--line); }
+  .layer:first-child { border-top: 0; }
+  .layer h3 { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.85rem); font-weight: 700; }
+  .layer p { max-width: 48ch; color: var(--muted); }
+  .layer :global(.inline-screen) { display: none; }
+
+  /* Leaving */
+  .leaving { background: var(--field); border-block: 1px solid var(--line); }
+  .leaving-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .rules { margin: 0; display: grid; gap: 0; }
+  .rules div { padding-block: 20px; border-top: 1px solid var(--line); }
+  .rules div:first-child { border-top: 0; padding-top: 0; }
+  .rules dt { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; }
+  .rules dt :global(svg) { width: 24px; height: 24px; color: var(--accent); }
+  .rules dd { margin: 6px 0 0; color: var(--muted); padding-inline-start: 34px; }
+
+  /* Night: the page crosses into the app's night palette here, whatever the visitor's theme. */
+  .night {
+    --bg: var(--night-900); --field: var(--night-800); --line: #2a3d50;
+    --text: var(--moon-100); --muted: var(--moon-400); --accent: var(--mint-300); --mark: var(--gold-300); --mark-text: var(--gold-300);
+    background:
+      radial-gradient(1200px 500px at 85% 0%, rgb(217 178 106 / 0.08), transparent 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23d9b26a' stroke-opacity='.07' stroke-width='1'%3E%3Cpath d='M48 14 58 38 82 48 58 58 48 82 38 58 14 48 38 38Z'/%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Cpath d='M48 14 82 48 48 82 14 48Z'/%3E%3Cpath d='M0 0 24 24M96 0 72 24M0 96 24 72M96 96 72 72'/%3E%3C/g%3E%3C/svg%3E"),
+      var(--night-900);
+    color: var(--text);
+  }
+  /* In dark mode the page is already night, so the band goes one step deeper to keep the crossing visible. */
+  @media (prefers-color-scheme: dark) {
+    .night { --field: #0d1720; background-color: #070d13; border-block: 1px solid #24364a; }
+  }
+  .night-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .recovery { margin: 0 0 40px; }
+  .recovery div { display: grid; grid-template-columns: 9.5em 1fr; gap: 16px; padding-block: 14px; border-top: 1px solid var(--line); }
+  .recovery dt { font-weight: 700; color: var(--mark); }
+  .recovery dd { margin: 0; color: var(--muted); }
+  .mercy { margin: 0; text-align: center; padding-top: 8px; }
+  .mercy .ayah { color: var(--accent); margin: 0; font-size: clamp(1.35rem, 1rem + 1.4vw, 1.9rem); }
+  .mercy cite { font-style: normal; }
+  .night-screens { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  .night-screens :global(.ns-2) { margin-top: 72px; }
+
+  /* Sitr */
+  .sitr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .more { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; }
+  .more :global(svg) { width: 20px; height: 20px; }
+  .netlist { background: var(--field); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(24px, 3vw, 36px); }
+  .netlist h3 { margin-bottom: 0.9em; }
+  .netlist ul { list-style: none; margin: 0; padding: 0; }
+  .netlist li { display: grid; gap: 2px; padding-block: 12px; border-top: 1px solid var(--line); }
+  .netlist li:first-child { border-top: 0; }
+  .netlist strong { font-weight: 600; }
+  .netlist span { color: var(--muted); font-size: 0.98rem; }
+
+  /* Parents */
+  .parents-teaser { padding-block: clamp(40px, 6vw, 72px); background: var(--tint); }
+  .parents-row { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; }
+  .parents-row h2 { margin-bottom: 0.25em; }
+  .parents-row .lead { margin: 0; max-width: 56ch; }
+  .parents-row .btn { gap: 10px; }
+
+  /* Closing */
+  .closing-inner { text-align: center; display: grid; justify-items: center; }
+  .closing-inner :global(.closing-rings) { width: 220px; margin-bottom: 24px; }
+  .closing-logo { width: 100%; }
+  .closing-inner .lead { max-width: 48ch; margin-bottom: 1.6em; }
+  .closing-inner :global(.buttons), .closing-inner :global(.meta) { justify-content: center; }
+
+  @media (max-width: 860px) {
+    .hero-grid, .layers-grid, .leaving-grid, .night-grid, .sitr-grid { grid-template-columns: 1fr; }
+    .hero-text h1 { max-width: 18ch; }
+    .hero-stage { max-width: 440px; }
+    .layers-stage { display: none; }
+    .layer { min-height: 0; padding-block: 36px; }
+    .layer :global(.inline-screen) { display: block; width: min(62vw, 280px); margin-top: 12px; }
+    .recovery div { grid-template-columns: 1fr; gap: 2px; }
+    .night-screens { max-width: 520px; }
+  }
+</style>

@@ -1,0 +1,113 @@
+---
+// Four concentric rings around a phone, one per layer of protection, innermost first.
+// The phone itself comes through the default slot. `labels` off keeps the rings bare.
+interface Props { labels?: boolean; id?: string; class?: string; animate?: boolean }
+import { layers } from '../lib/layers';
+const { labels = true, id, class: cls, animate = false } = Astro.props;
+
+
+const point = (r: number, deg: number) => {
+  const a = (deg * Math.PI) / 180;
+  return { x: 50 + r * Math.cos(a), y: 50 - r * Math.sin(a) };
+};
+---
+<div id={id} class:list={['rings', cls, { animate }]} data-active="0">
+  <svg class="lines" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+    {layers.map((l, i) => (
+      <circle class={`ring ring-${i + 1}`} cx="50" cy="50" r={l.r} pathLength="1" style={`--i:${i}`} />
+    ))}
+    {layers.map((l, i) => {
+      const p = point(l.r, l.angle);
+      return <path class={`star star-${i + 1}`} style={`--i:${i}`}
+        d={`M${p.x},${p.y - 1.6} L${p.x + 0.45},${p.y - 0.45} L${p.x + 1.6},${p.y} L${p.x + 0.45},${p.y + 0.45} L${p.x},${p.y + 1.6} L${p.x - 0.45},${p.y + 0.45} L${p.x - 1.6},${p.y} L${p.x - 0.45},${p.y - 0.45} Z`} />;
+    })}
+  </svg>
+  <div class="device"><slot /></div>
+  {labels && (
+    <ul class="labels" aria-hidden="true">
+      {layers.map((l, i) => {
+        const p = point(l.r, l.angle);
+        const side = Math.cos((l.angle * Math.PI) / 180) < 0 ? 'end' : 'start';
+        return <li class={`label label-${i + 1} ${side}`} style={`--x:${p.x}%;--y:${p.y}%;--i:${i}`}>{l.name}</li>;
+      })}
+    </ul>
+  )}
+</div>
+
+<style>
+  .rings {
+    position: relative;
+    aspect-ratio: 1;
+    width: 100%;
+    container-type: inline-size;
+  }
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .ring {
+    fill: none;
+    stroke: var(--accent);
+    /* viewBox units: 0.25 is about 1.4px on a 560px stage. Not non-scaling-stroke, which breaks pathLength dashes. */
+    stroke-width: 0.25;
+    opacity: 0.38;
+    stroke-dasharray: 1 0;
+    transition: opacity 400ms var(--ease-out), stroke-width 400ms var(--ease-out);
+  }
+  .ring-4 { stroke: var(--mark); stroke-width: 0.4; opacity: 0.7; }
+  .star { fill: var(--mark); transition: transform 400ms var(--ease-out); transform-box: fill-box; transform-origin: center; }
+
+  .device {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 40%;
+    transform: translate(-50%, -50%);
+  }
+
+  .labels { list-style: none; margin: 0; padding: 0; }
+  .label {
+    position: absolute;
+    left: var(--x); top: var(--y);
+    transform: translate(-50%, -50%);
+    padding: 0.2em 0.85em;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-size: clamp(0.78rem, 2.9cqi, 1rem);
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px -8px rgb(30 42 36 / 0.35);
+    transition: background-color 300ms var(--ease-out), color 300ms var(--ease-out), border-color 300ms var(--ease-out);
+  }
+  /* Labels hang outward from their star: leftwards on the left side, rightwards on the right. */
+  .label.end { transform: translate(calc(-100% - 1.6cqi), -50%); }
+  .label.start { transform: translate(1.6cqi, -50%); }
+
+  /* Active layer (set by the layers section). */
+  .rings[data-active='1'] .ring-1,
+  .rings[data-active='2'] .ring-2,
+  .rings[data-active='3'] .ring-3,
+  .rings[data-active='4'] .ring-4 { opacity: 1; stroke-width: 0.5; }
+  .rings[data-active='1'] .star-1,
+  .rings[data-active='2'] .star-2,
+  .rings[data-active='3'] .star-3,
+  .rings[data-active='4'] .star-4 { transform: scale(1.7); }
+  .rings[data-active='1'] .label-1,
+  .rings[data-active='2'] .label-2,
+  .rings[data-active='3'] .label-3,
+  .rings[data-active='4'] .label-4 { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+  /* The one authored entrance: the rings draw outward from the phone, once. */
+  @media (prefers-reduced-motion: no-preference) {
+    .animate .ring {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: draw 1400ms var(--ease-out) forwards;
+      animation-delay: calc(200ms + var(--i) * 160ms);
+    }
+    .animate .star, .animate .label {
+      animation: settle 700ms var(--ease-out) both;
+      animation-delay: calc(700ms + var(--i) * 160ms);
+    }
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes settle { from { opacity: 0; filter: blur(4px); } }
+</style>

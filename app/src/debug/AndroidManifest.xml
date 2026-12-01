@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only: a throwaway test screen for Android's built-in WebView (video frame access). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name="app.awwab.debugtest.WebViewTestActivity"
+            android:exported="true"
+            android:label="WebView test" />
+    </application>
+</manifest>

@@ -1,0 +1,203 @@
+---
+import Page from '../layouts/Page.astro';
+import Screen from '../components/Screen.astro';
+import Icon from '../components/Icon.astro';
+import setupSteps from '../assets/screens/setup_steps.webp';
+import settings from '../assets/screens/settings.webp';
+import home from '../assets/screens/home.webp';
+import homeNight from '../assets/screens/home_night.webp';
+import { SITE_URL, withBase } from '../site';
+
+const steps = [
+  { id: 'download', name: 'تحميل الملف' },
+  { id: 'install', name: 'السماح بالتثبيت' },
+  { id: 'start', name: 'الإعداد الأول' },
+  { id: 'protect', name: 'تفعيل الحماية' },
+  { id: 'guard', name: 'الحارس والإعدادات المقيّدة' },
+  { id: 'level', name: 'اختيار المستوى' },
+  { id: 'fortress', name: 'الحصن (اختياري)' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'دليل تثبيت أوّاب وتفعيل الحماية على أندرويد',
+  inLanguage: 'ar',
+  url: `${SITE_URL}/setup/`,
+  dateModified: '2026-11-21',
+  about: { '@type': 'MobileApplication', name: 'أوّاب', operatingSystem: 'Android' },
+};
+---
+<Page
+  title="دليل تثبيت أوّاب وتفعيل الحماية خطوة بخطوة"
+  heading="دليل التفعيل"
+  description="خطوات تثبيت أوّاب على أندرويد من خارج المتجر، وتفعيل فلتر الشبكة والحارس و«VPN دائم التشغيل»، وحل مشكلة الإعدادات المقيّدة، ثم الحصن الاختياري."
+  lead="التثبيت من خارج المتجر هو أصعب ما في الأمر، وبعده يقودك التطبيق بنفسه. اتبع الخطوات بالترتيب، وكل خطوة تسدّ بابًا."
+  breadcrumbs={[{ name: 'دليل التفعيل', path: '/setup/' }]}
+  jsonLd={jsonLd}
+>
+  <div class="layout">
+    <nav class="toc" aria-label="خطوات الدليل">
+      <ol>
+        {steps.map((s) => <li><a href={`#${s.id}`}>{s.name}</a></li>)}
+      </ol>
+    </nav>
+
+    <ol class="steps">
+      <li id="download" class="step">
+        <h2>تحميل الملف</h2>
+        <div class="prose">
+          <p>افتح <a href={withBase('/download/')}>صفحة التحميل</a> من الهاتف نفسه، واختر نسخة ٦٤-بت ما لم يكن هاتفك قديمًا جدًا. سينزل ملف ينتهي بـ <code>.apk</code>.</p>
+        </div>
+      </li>
+
+      <li id="install" class="step">
+        <h2>السماح بالتثبيت من المتصفح</h2>
+        <div class="prose">
+          <p>افتح الملف من إشعار التنزيل. أول مرة يقول أندرويد إن المتصفح غير مسموح له بتثبيت التطبيقات:</p>
+          <ol>
+            <li>اضغط <strong>الإعدادات</strong> في الرسالة.</li>
+            <li>فعّل <strong>السماح من هذا المصدر</strong>، ثم ارجع.</li>
+            <li>اضغط <strong>تثبيت</strong>.</li>
+          </ol>
+          <p>إن ظهر تحذير من Play Protect عن «تطبيق غير معروف»، فاختر التفاصيل ثم <strong>التثبيت على أي حال</strong>. تختلف الأسماء قليلًا بين الهواتف، لكن الخطوات واحدة.</p>
+          <p class="note">بعد التثبيت يمكنك إيقاف «السماح من هذا المصدر» للمتصفح مرة أخرى.</p>
+        </div>
+      </li>
+
+      <li id="start" class="step">
+        <h2>الإعداد الأول</h2>
+        <div class="prose">
+          <p>افتح أوّاب. يسألك عن طريقة المخاطبة، ويشرح لك أن بياناتك تبقى على هاتفك، ثم يطلب منك أمرين يستحقان التفكير:</p>
+          <ul>
+            <li><strong>رسالة إلى نفسك:</strong> تكتبها الآن وأنت قوي، ويُذكّرك بها في اللحظة الصعبة.</li>
+            <li><strong>مهلة التراجع:</strong> ٢٤ أو ٤٨ أو ٧٢ ساعة. هي المدة التي ستنتظرها إن أردت إيقاف الحماية يومًا. بعد الإعداد يمكن زيادتها فقط، لا تقصيرها.</li>
+          </ul>
+          <p>ويسألك أيضًا إن كنت تريد التحديثات التلقائية. والإعداد يكمل من حيث توقف إن خرجت منه.</p>
+        </div>
+      </li>
+
+      <li id="protect" class="step with-shot">
+        <div>
+          <h2>تفعيل الحماية</h2>
+          <div class="prose">
+            <p>تظهر شاشة «تفعيل الحماية» بخطواتها. اضغط <strong>تفعيل</strong> بجانب كل خطوة، ووافق على ما يطلبه أندرويد:</p>
+            <ul>
+              <li><strong>فلتر الشبكة:</strong> يطلب أندرويد الموافقة على اتصال VPN. الاتصال محلي على الهاتف ولا يمر بأي خادم لنا.</li>
+              <li><strong>تثبيت الفلتر:</strong> في إعدادات VPN اضغط ⚙ بجانب أوّاب، ثم فعّل <strong>«VPN دائم التشغيل»</strong> فقط. واترك <strong>«حظر الاتصالات بدون VPN»</strong> مغلقًا، وإلا انقطع الإنترنت.</li>
+              <li><strong>منع الحذف:</strong> يضيف خطوة حماية قبل إلغاء تثبيت أوّاب.</li>
+              <li><strong>البطارية:</strong> يستثني أوّاب من تحسين البطارية حتى لا يوقفه النظام.</li>
+              <li><strong>التنبيهات:</strong> لإشعار الحماية الدائم والتذكيرات التي تختارها.</li>
+            </ul>
+          </div>
+        </div>
+        <Screen src={setupSteps} sizes="(max-width: 860px) 62vw, 260px"
+          alt="شاشة تفعيل الحماية: فلتر الشبكة مفعّل، وخطوة «تثبيت الفلتر» مع زر «فتح الإعدادات»، والحارس ومنع الحذف والبطارية والتنبيهات مفعّلة" />
+      </li>
+
+      <li id="guard" class="step">
+        <h2>الحارس، ورسالة «الإعداد مقيّد»</h2>
+        <div class="prose">
+          <p>الحارس خدمة إمكانية وصول، وهو الذي يحجب البحث والمقاطع القصيرة والتطبيقات. في أندرويد ١٣ وما بعده يمنع النظام تفعيل هذه الخدمة لتطبيق ثُبّت من خارج المتجر، ويقول إن الإعداد مقيّد. الحل:</p>
+          <ol>
+            <li>افتح <strong>الإعدادات ← التطبيقات ← أوّاب</strong> («معلومات التطبيق»).</li>
+            <li>اضغط ⋮ في الأعلى، ثم <strong>«السماح بالإعدادات المقيّدة»</strong>.</li>
+            <li>ارجع إلى أوّاب وفعّل الحارس من جديد.</li>
+          </ol>
+          <p class="note">الحارس لا يحفظ شيئًا مما تكتبه، ولا يرسل شيئًا. هو يقرأ نصوص الشاشة ليعرف إن كانت صفحة محجوبة، ثم ينسى.</p>
+        </div>
+      </li>
+
+      <li id="level" class="step with-shot">
+        <div>
+          <h2>اختيار مستوى الحماية</h2>
+          <div class="prose">
+            <p>في <strong>الإعدادات ← الحماية</strong> ثلاثة مستويات تضبط كل شيء بضغطة:</p>
+            <ul>
+              <li><strong>أساسي:</strong> حجب الكلمات الضارة، والصور الفاضحة في المتصفح.</li>
+              <li><strong>موصى به:</strong> الأساسي، مع حجب المقاطع القصيرة، وإغلاق المتصفحات الأخرى، وتغبيش الأشخاص في الصور.</li>
+              <li><strong>صارم:</strong> الموصى به، مع منع إظهار الصور المغبّشة الموحية.</li>
+            </ul>
+            <p>فلتر الشبكة والبحث الآمن يعملان في كل المستويات. تشغيل أي حجب فوري. وإيقاف أي حجب ينتظر ٢٤ ساعة، ويمكنك إلغاء الطلب قبل أن يتم. وهناك قائمة لتطبيقات البنوك والحكومة تعمل خارج فلتر الشبكة.</p>
+          </div>
+        </div>
+        <Screen src={settings} sizes="(max-width: 860px) 62vw, 260px"
+          alt="إعدادات الحماية: المستويات أساسي وموصى به وصارم، ثم الحصن وخطوات الحماية والمتصفح والصور وحجب التطبيقات ومهلة التراجع" />
+      </li>
+
+      <li id="fortress" class="step">
+        <h2>الحصن: أقوى حماية (اختياري)</h2>
+        <div class="prose">
+          <p>الحصن يجعل أوّاب «مالك الجهاز»، فيمنع الوضع الآمن، وإعادة ضبط المصنع، وتعديل إعدادات VPN، فتصبح الحماية صعبة التجاوز جدًا. والخروج منه ممكن دائمًا عبر مهلة التراجع.</p>
+          <p>أندرويد لا يسمح بهذا إلا إن لم يكن على الهاتف أي حساب لحظة الإعداد، فالخطوات:</p>
+          <ol>
+            <li>تأكد أنك تعرف كلمات مرور حساباتك (Google وحساب الشركة المصنّعة)، وخذ نسخة احتياطية من محادثات واتساب.</li>
+            <li>افتح <strong>صفحة إعداد الحصن</strong> من حاسوب أو هاتف آخر بمتصفح Chrome أو Edge، ووصّل الهاتف بكابل. الصفحة تفحص الهاتف أولًا وتشرح كل خطوة بالعربية.</li>
+            <li>أزل الحسابات مؤقتًا حين تطلب الصفحة ذلك، ثم يُفعَّل الحصن، ثم تعيد إضافتها.</li>
+          </ol>
+          <p>ويمكن الإعداد أيضًا من الهاتف نفسه عبر «تصحيح الأخطاء اللاسلكي»، من داخل التطبيق: <strong>الإعدادات ← الحصن</strong>.</p>
+          <p><a class="btn btn-quiet" href={withBase('/fortress/')}><Icon name="usb" />صفحة إعداد الحصن</a></p>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <aside class="done">
+    <Screen src={home} dark={homeNight} sizes="140px" alt="الشاشة الرئيسية في أوّاب وفيها شارة «محمي»" />
+    <div>
+      <h2>حين ترى «محمي»، انتهيت</h2>
+      <p class="muted">شارة «محمي» في أعلى الشاشة الرئيسية تعني أن كل الخطوات مفعّلة. وإن تعثّرت في خطوة، فابحث عنها في <a href={withBase('/faq/')}>الأسئلة الشائعة</a>.</p>
+    </div>
+  </aside>
+</Page>
+
+<style>
+  .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .toc { position: sticky; top: 104px; }
+  .toc ol { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: 2px; }
+  .toc li { counter-increment: s; }
+  .toc a {
+    display: flex; gap: 10px; align-items: baseline; padding: 6px 10px; border-radius: 10px;
+    color: var(--muted); text-decoration: none; font-size: 0.98rem;
+  }
+  .toc a::before { content: counter(s, arabic-indic); color: var(--mark-text); font-weight: 600; min-width: 1em; }
+  .toc a:hover { background: var(--field); color: var(--text); }
+
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+  .step { counter-increment: step; position: relative; padding-block: 0 48px; padding-inline-start: 64px; }
+  .step::before {
+    content: counter(step, arabic-indic);
+    position: absolute; inset-inline-start: 0; top: -2px;
+    width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 1.15rem;
+  }
+  .step::after {
+    content: ''; position: absolute; inset-inline-start: 21px; top: 50px; bottom: 8px;
+    border-inline-start: 2px dotted var(--line);
+  }
+  .step:last-child::after { display: none; }
+  .step h2 { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem); margin-bottom: 0.6em; padding-top: 2px; }
+  .with-shot { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 32px; align-items: start; }
+  .note { color: var(--muted); font-size: 1rem; }
+
+  .done {
+    margin-top: 24px; display: flex; gap: 28px; align-items: center;
+    background: var(--tint); border-radius: var(--radius); padding: clamp(20px, 3vw, 32px);
+  }
+  .done :global(.phone) { width: 120px; flex: none; }
+  .done h2 { font-size: 1.5rem; margin-bottom: 0.3em; }
+  .done p { margin: 0; }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+    .toc { position: static; border: 1px solid var(--line); border-radius: var(--radius-s); padding: 10px; }
+    .with-shot { grid-template-columns: 1fr; }
+    .with-shot :global(.phone) { width: min(62vw, 260px); }
+  }
+  @media (max-width: 560px) {
+    .step { padding-inline-start: 0; padding-top: 56px; }
+    .step::after { display: none; }
+    .done { flex-direction: column; align-items: flex-start; }
+  }
+</style>

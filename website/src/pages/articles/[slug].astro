@@ -1,0 +1,73 @@
+---
+import Page from '../../layouts/Page.astro';
+import DownloadCta from '../../components/DownloadCta.astro';
+import { getCollection, render } from 'astro:content';
+import { SITE_URL } from '../../site';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles', (a) => a.data.lang === 'ar');
+  return articles.map((a) => ({ params: { slug: a.id }, props: { article: a } }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const d = article.data;
+const fmt = new Intl.DateTimeFormat('ar-u-nu-arab', { dateStyle: 'long' });
+const modified = d.updated ?? d.published;
+const url = `${SITE_URL}/articles/${article.id}/`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.title,
+  description: d.description,
+  inLanguage: 'ar',
+  datePublished: d.published.toISOString(),
+  dateModified: modified.toISOString(),
+  mainEntityOfPage: url,
+  url,
+  image: `${SITE_URL}/og/awwab.png`,
+  author: { '@type': 'Organization', name: 'أوّاب', url: `${SITE_URL}/` },
+  publisher: { '@type': 'Organization', name: 'أوّاب', logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon-512.png` } },
+};
+---
+<Page
+  title={d.title}
+  description={d.description}
+  type="article"
+  published={d.published.toISOString()}
+  modified={modified.toISOString()}
+  breadcrumbs={[{ name: 'مقالات', path: '/articles/' }, { name: d.title, path: `/articles/${article.id}/` }]}
+  jsonLd={jsonLd}
+>
+  <p slot="after-lead" class="dates">
+    <time datetime={d.published.toISOString()}>{fmt.format(d.published)}</time>
+    {d.updated && <> · آخر تحديث <time datetime={d.updated.toISOString()}>{fmt.format(d.updated)}</time></>}
+  </p>
+  <article class="prose article">
+    <Content />
+  </article>
+  <aside class="end">
+    <h2>أوّاب: حماية للهاتف، ورفيق للتعافي</h2>
+    <p class="muted">مجاني ومفتوح المصدر، ولا يغادر شيء منه هاتفك.</p>
+    <DownloadCta />
+  </aside>
+</Page>
+
+<style>
+  .dates { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .article { font-size: 1.15rem; }
+  .article :global(> p:first-child) { font-size: 1.25rem; color: var(--text); }
+  .article :global(blockquote) { text-align: center; }
+  .article :global(blockquote p) { font-family: var(--quran); font-size: 1.45em; line-height: 2.1; color: var(--accent); margin: 0; }
+  .article :global(table) { width: 100%; border-collapse: collapse; margin: 1.5em 0; font-size: 0.98rem; display: block; overflow-x: auto; }
+  .article :global(th), .article :global(td) { text-align: start; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .article :global(th) { background: var(--field); font-weight: 600; }
+  .article :global(tr:last-child td) { background: var(--tint); font-weight: 500; }
+  .article :global(code) { font-size: 0.82em; }
+  .end {
+    margin-top: clamp(48px, 6vw, 80px); max-width: 68ch;
+    border-top: 1px solid var(--line); padding-top: 40px;
+  }
+  .end h2 { font-size: 1.5rem; margin-bottom: 0.2em; }
+</style>

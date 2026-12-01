@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إعداد الحصن — أوّاب</title>
+<meta name="description" content="تفعيل «الحصن» في أوّاب من الحاسوب أو من هاتف آخر، بلا تثبيت أي برنامج.">
+<!-- Sitr: no fonts, analytics or scripts from anywhere else. Everything runs in this browser. -->
+<style>
+  :root {
+    --bg: #f7f3ec; --card: #efe8dc; --ink: #1f2a24; --muted: #5d6a62; --line: #d9cfbf;
+    --accent: #2e5e4e; --accent-ink: #ffffff; --ok: #2e7d5b; --warn: #9a5b13; --bad: #a33a2b; --code: #e6ddcd;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141a17; --card: #1d2520; --ink: #e9efe9; --muted: #a3b0a8; --line: #2f3a34;
+      --accent: #7fbf9f; --accent-ink: #10201a; --ok: #7fcf9f; --warn: #e3a95c; --bad: #f08b7a; --code: #26302a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.7 system-ui, "Segoe UI", Tahoma, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 30px; margin: 8px 0 4px; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--muted); }
+  .card { background: var(--card); border-radius: 18px; padding: 18px; margin: 16px 0; }
+  .step { display: none; }
+  .step.on { display: block; }
+  button { font: inherit; border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer; background: var(--accent); color: var(--accent-ink); }
+  button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+  button:disabled { opacity: .45; cursor: default; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+  ul.checks { list-style: none; padding: 0; margin: 0; }
+  ul.checks li { padding: 8px 0; border-bottom: 1px solid var(--line); display: flex; gap: 10px; align-items: flex-start; }
+  ul.checks li:last-child { border-bottom: 0; }
+  .dot { flex: none; width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 14px; margin-top: 3px; color: var(--accent-ink); }
+  .dot.ok { background: var(--ok); } .dot.bad { background: var(--bad); } .dot.wait { background: var(--line); }
+  code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; direction: ltr; unicode-bidi: isolate; }
+  pre { background: var(--code); padding: 12px; border-radius: 10px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; text-align: left; font-size: 14px; margin: 8px 0; }
+  .note { border-inline-start: 4px solid var(--warn); padding-inline-start: 12px; }
+  .error { border-inline-start: 4px solid var(--bad); padding-inline-start: 12px; }
+  details { margin: 16px 0; } summary { cursor: pointer; color: var(--accent); }
+  ol { padding-inline-start: 26px; margin: 0 0 12px; list-style: arabic-indic; }
+  footer { margin-top: 40px; font-size: 14px; color: var(--muted); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>إعداد الحصن</h1>
+  <p class="muted">هذه الصفحة تجعل أوّاب «مالك الجهاز» على هاتفك. تعمل كلها داخل هذا المتصفح: لا يُرسَل شيء إلى أي خادم، ولا تُقرأ أسماء الحسابات ولا رسائلك ولا ملفاتك.</p>
+
+  <section class="step on" id="s-start">
+    <div class="card">
+      <h2>قبل البدء</h2>
+      <ol>
+        <li>في أوّاب على الهاتف: الإعدادات ← الحماية ← «الحصن»، وإكمال قائمة «قبل البدء» كلها.</li>
+        <li>كابل USB يصل الهاتف بهذا الحاسوب. أو هاتف آخر عليه Chrome ووصلة OTG.</li>
+        <li>هذا المتصفح: Chrome أو Edge (على الحاسوب أو أندرويد).</li>
+      </ol>
+      <p id="no-usb" class="error" hidden>هذا المتصفح لا يدعم الاتصال بالهاتف عبر USB. افتح الصفحة في Chrome أو Edge، أو استعمل الطريقة اليدوية في أسفل الصفحة.</p>
+      <p class="note">إن كان على الحاسوب برنامج يستعمل adb (مثل Android Studio أو برامج الهواتف)، يُغلق أولًا، وإلا قد يرفض الهاتف الاتصال.</p>
+      <div class="row"><button id="b-connect">اتصال بالهاتف</button></div>
+      <p id="connect-msg" class="muted" hidden></p>
+    </div>
+  </section>
+
+  <section class="step" id="s-check">
+    <div class="card">
+      <h2>فحص الهاتف</h2>
+      <p class="muted" id="device-line"></p>
+      <ul class="checks" id="checks"></ul>
+      <div id="accounts-help" hidden>
+        <p>أُخرِج هذه الحسابات من الهاتف الآن: الإعدادات ← الحسابات (أو «المستخدمون والحسابات»). إخراج الحساب لا يحذف بياناته من الحساب نفسه، وستُعاد بعد دقائق.</p>
+      </div>
+      <div id="users-help" hidden>
+        <p>على الهاتف مساحة أخرى (مستخدم ثانٍ، أو مساحة خاصة، أو مجلد آمن، أو تطبيقات مزدوجة). تُحذف من إعدادات الهاتف أولًا. <b>حذفها يحذف ما بداخلها.</b></p>
+      </div>
+      <div class="row">
+        <button class="secondary" id="b-recheck">إعادة الفحص</button>
+        <button id="b-run" disabled>تفعيل الحصن</button>
+      </div>
+      <p id="run-msg" hidden></p>
+    </div>
+  </section>
+
+  <section class="step" id="s-done">
+    <div class="card">
+      <h2>تمّ: الحصن مفعَّل</h2>
+      <p>صفحة «الحصن» في أوّاب ستتحوّل إلى الأخضر خلال ثوانٍ.</p>
+      <ol>
+        <li>إعادة الحسابات الآن: جوجل أولًا، ثم حساب الشركة المصنّعة، ثم واتساب وغيره.</li>
+        <li>يمكن إيقاف «تصحيح USB» من خيارات المطوّر؛ بعض تطبيقات البنوك ترفض العمل وهو مفعَّل.</li>
+        <li>سامسونج: إعادة تشغيل «الحظر التلقائي» (Auto Blocker).</li>
+      </ol>
+      <p class="muted">الخروج من الحصن يكون من داخل أوّاب فقط: «إيقاف الحماية»، بعد مهلة التراجع.</p>
+    </div>
+  </section>
+
+  <details>
+    <summary>الطريقة اليدوية (سطر الأوامر)</summary>
+    <div class="card">
+      <ol>
+        <li>تنزيل «Android SDK Platform-Tools» من موقع أندرويد الرسمي: <a href="https://developer.android.com/tools/releases/platform-tools" rel="noopener">developer.android.com/tools/releases/platform-tools</a>، وفكّ الضغط.</li>
+        <li>فتح نافذة الأوامر داخل المجلد، ثم التأكد من ظهور الهاتف (والموافقة على الهاتف):</li>
+      </ol>
+      <pre>adb devices</pre>
+      <ol start="3"><li>التأكد من عدم وجود حسابات (يجب أن يظهر <code>Accounts: 0</code>):</li></ol>
+      <pre>adb shell dumpsys account | grep -m1 Accounts</pre>
+      <ol start="4"><li>تفعيل الحصن:</li></ol>
+      <pre>adb shell dpm set-device-owner app.awwab/app.awwab.protection.AwwabAdminReceiver</pre>
+      <p class="muted">يجب أن يظهر <code>Success</code>. إن ظهرت رسالة عن «accounts» فما زال على الهاتف حساب؛ وعن «users» فهناك مساحة أخرى؛ وعن «MANAGE_DEVICE_ADMINS» على شاومي فينقص تفعيل «تصحيح USB (إعدادات الأمان)».</p>
+    </div>
+  </details>
+
+  <footer>
+    أوّاب برنامج حر (GPL-3.0). الاتصال بالهاتف عبر مكتبة Tango ADB (ترخيص MIT) — <a href="THIRD_PARTY_LICENSES.txt">التراخيص</a>.
+    يُنشئ المتصفح مفتاحًا خاصًا بهذا الحاسوب ليتعرّف عليه الهاتف، ويُحفَظ في المتصفح نفسه.
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

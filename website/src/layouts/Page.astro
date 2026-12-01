@@ -1,0 +1,51 @@
+---
+import { withBase } from '../site';
+// Inner pages: a quiet header (title + lead) on the lattice ground, then the page body.
+import Base from './Base.astro';
+import type { ComponentProps } from 'astro/types';
+type Props = ComponentProps<typeof Base> & { lead?: string; heading?: string; wide?: boolean };
+const { lead, heading, wide, ...base } = Astro.props;
+const crumbs = base.breadcrumbs ?? [];
+---
+<Base {...base}>
+  <slot name="head" slot="head" />
+  <header class="page-head">
+    <div class="wrap">
+      {crumbs.length > 0 && (
+        <nav aria-label="مسار التنقل" class="crumbs">
+          <ol>
+            <li><a href={withBase('/')}>الرئيسية</a></li>
+            {crumbs.map((c, i) => i < crumbs.length - 1
+              ? <li><a href={withBase(c.path)}>{c.name}</a></li>
+              : <li aria-current="page">{c.name}</li>)}
+          </ol>
+        </nav>
+      )}
+      <h1>{heading ?? base.title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      <slot name="after-lead" />
+    </div>
+  </header>
+  <div class:list={['wrap', 'page-body', { wide }]}>
+    <slot />
+  </div>
+</Base>
+
+<style>
+  .page-head {
+    padding-block: clamp(40px, 6vw, 80px) clamp(32px, 4vw, 56px);
+    border-bottom: 1px solid var(--line);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%232f6b4f' stroke-opacity='.05' stroke-width='1'%3E%3Cpath d='M48 14 58 38 82 48 58 58 48 82 38 58 14 48 38 38Z'/%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Cpath d='M48 14 82 48 48 82 14 48Z'/%3E%3Cpath d='M0 0 24 24M96 0 72 24M0 96 24 72M96 96 72 72'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  @media (prefers-color-scheme: dark) {
+    .page-head { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23d9b26a' stroke-opacity='.05' stroke-width='1'%3E%3Cpath d='M48 14 58 38 82 48 58 58 48 82 38 58 14 48 38 38Z'/%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Cpath d='M48 14 82 48 48 82 14 48Z'/%3E%3Cpath d='M0 0 24 24M96 0 72 24M0 96 24 72M96 96 72 72'/%3E%3C/g%3E%3C/svg%3E"); }
+  }
+  .page-head h1 { max-width: 22ch; font-size: clamp(2rem, 1.4rem + 2.6vw, 3.2rem); }
+  .page-head .lead { max-width: 60ch; margin: 0; }
+  .crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 16px; padding: 0; font-size: 0.95rem; color: var(--muted); }
+  .crumbs li + li::before { content: '/'; margin-inline-end: 6px; color: var(--line); }
+  .crumbs li[aria-current] { max-width: 36ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .crumbs a { color: var(--muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--text); text-decoration: underline; }
+  .page-body { padding-block: clamp(40px, 6vw, 80px) clamp(64px, 8vw, 112px); }
+</style>

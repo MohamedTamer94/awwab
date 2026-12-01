@@ -1,0 +1,133 @@
+package app.awwab.journey
+
+import androidx.annotation.StringRes
+import app.awwab.R
+
+/** A screen of Awwab a day's action can open. */
+enum class JourneyLink { SLEEP, PROTECTION, INSIDE_APPS, PARTNER, VOICE, TASBEEH }
+
+/**
+ * One day of «أربعون يومًا».
+ * [ayah]: the text is Quran (shown as an ayah, with [audio] recitation when it fits); otherwise a hadith or dua.
+ * [textF]/[refF]/[audioF]: a different text for women, when there is one (An-Nur 31, Maryam).
+ * [answersOf]: earlier days whose answers are shown again (the end of a week; day 40 shows day 1).
+ */
+data class JourneyDay(
+    val n: Int,
+    @StringRes val title: Int,
+    @StringRes val text: Int,
+    @StringRes val ref: Int,
+    val audio: List<String>,
+    @StringRes val lessonM: Int, @StringRes val lessonF: Int,
+    @StringRes val actionM: Int, @StringRes val actionF: Int,
+    @StringRes val questionM: Int, @StringRes val questionF: Int,
+    val link: JourneyLink? = null,
+    val answersOf: List<Int> = emptyList(),
+    val ayah: Boolean = audio.isNotEmpty(),
+    @StringRes val textF: Int? = null,
+    @StringRes val refF: Int? = null,
+    val audioF: List<String>? = null,
+)
+
+object JourneyContent {
+    /** Weeks: 1 understanding the urge · 2 tawbah and mercy · 3 triggers and surroundings · 4 filling the space ·
+     *  5 who you're becoming · 6 the plan for afterwards. */
+    val days = listOf(
+        JourneyDay(1, R.string.j1_title, R.string.j1_text, R.string.j1_ref, listOf("013011"),
+            R.string.j1_lesson_m, R.string.j1_lesson_f, R.string.j1_action_m, R.string.j1_action_f, R.string.j1_question_m, R.string.j1_question_f),
+        JourneyDay(2, R.string.j2_title, R.string.j2_text, R.string.j2_ref, emptyList(),
+            R.string.j2_lesson_m, R.string.j2_lesson_f, R.string.j2_action_m, R.string.j2_action_f, R.string.j2_question_m, R.string.j2_question_f),
+        JourneyDay(3, R.string.j3_title, R.string.j3_text, R.string.j3_ref, listOf("024021"),
+            R.string.j3_lesson_m, R.string.j3_lesson_f, R.string.j3_action_m, R.string.j3_action_f, R.string.j3_question_m, R.string.j3_question_f),
+        JourneyDay(4, R.string.j4_title, R.string.j4_text, R.string.j4_ref, emptyList(),
+            R.string.j4_lesson_m, R.string.j4_lesson_f, R.string.j4_action_m, R.string.j4_action_f, R.string.j4_question_m, R.string.j4_question_f),
+        JourneyDay(5, R.string.j5_title, R.string.j5_text, R.string.j5_ref, listOf("013028"),
+            R.string.j5_lesson_m, R.string.j5_lesson_f, R.string.j5_action_m, R.string.j5_action_f, R.string.j5_question_m, R.string.j5_question_f),
+        JourneyDay(6, R.string.j6_title, R.string.j6_text, R.string.j6_ref, emptyList(),
+            R.string.j6_lesson_m, R.string.j6_lesson_f, R.string.j6_action_m, R.string.j6_action_f, R.string.j6_question_m, R.string.j6_question_f,
+            link = JourneyLink.SLEEP),
+        JourneyDay(7, R.string.j7_title, R.string.j7_text, R.string.j7_ref, listOf("029069"),
+            R.string.j7_lesson_m, R.string.j7_lesson_f, R.string.j7_action_m, R.string.j7_action_f, R.string.j7_question_m, R.string.j7_question_f,
+            answersOf = (1..6).toList()),
+        JourneyDay(8, R.string.j8_title, R.string.j8_text, R.string.j8_ref, emptyList(),
+            R.string.j8_lesson_m, R.string.j8_lesson_f, R.string.j8_action_m, R.string.j8_action_f, R.string.j8_question_m, R.string.j8_question_f),
+        JourneyDay(9, R.string.j9_title, R.string.j9_text, R.string.j9_ref, emptyList(),
+            R.string.j9_lesson_m, R.string.j9_lesson_f, R.string.j9_action_m, R.string.j9_action_f, R.string.j9_question_m, R.string.j9_question_f),
+        JourneyDay(10, R.string.j10_title, R.string.j10_text, R.string.j10_ref, listOf("066008"),
+            R.string.j10_lesson_m, R.string.j10_lesson_f, R.string.j10_action_m, R.string.j10_action_f, R.string.j10_question_m, R.string.j10_question_f),
+        JourneyDay(11, R.string.j11_title, R.string.j11_text, R.string.j11_ref, emptyList(),
+            R.string.j11_lesson_m, R.string.j11_lesson_f, R.string.j11_action_m, R.string.j11_action_f, R.string.j11_question_m, R.string.j11_question_f),
+        JourneyDay(12, R.string.j12_title, R.string.j12_text, R.string.j12_ref, listOf("011114"),
+            R.string.j12_lesson_m, R.string.j12_lesson_f, R.string.j12_action_m, R.string.j12_action_f, R.string.j12_question_m, R.string.j12_question_f),
+        JourneyDay(13, R.string.j13_title, R.string.j13_text, R.string.j13_ref, emptyList(),
+            R.string.j13_lesson_m, R.string.j13_lesson_f, R.string.j13_action_m, R.string.j13_action_f, R.string.j13_question_m, R.string.j13_question_f),
+        JourneyDay(14, R.string.j14_title, R.string.j14_text, R.string.j14_ref, emptyList(),
+            R.string.j14_lesson_m, R.string.j14_lesson_f, R.string.j14_action_m, R.string.j14_action_f, R.string.j14_question_m, R.string.j14_question_f,
+            answersOf = (8..13).toList(), ayah = true),
+        JourneyDay(15, R.string.j15_title, R.string.j15_text, R.string.j15_ref, listOf("012033"),
+            R.string.j15_lesson_m, R.string.j15_lesson_f, R.string.j15_action_m, R.string.j15_action_f, R.string.j15_question_m, R.string.j15_question_f,
+            link = JourneyLink.PROTECTION),
+        JourneyDay(16, R.string.j16_title, R.string.j16_text, R.string.j16_ref, emptyList(),
+            R.string.j16_lesson_m, R.string.j16_lesson_f, R.string.j16_action_m, R.string.j16_action_f, R.string.j16_question_m, R.string.j16_question_f,
+            link = JourneyLink.SLEEP),
+        JourneyDay(17, R.string.j17_title, R.string.blocked_ayah_m, R.string.blocked_ayah_ref_m, listOf("024030"),
+            R.string.j17_lesson_m, R.string.j17_lesson_f, R.string.j17_action_m, R.string.j17_action_f, R.string.j17_question_m, R.string.j17_question_f,
+            link = JourneyLink.INSIDE_APPS, textF = R.string.blocked_ayah_f, refF = R.string.blocked_ayah_ref_f, audioF = listOf("024031")),
+        JourneyDay(18, R.string.j18_title, R.string.j18_text, R.string.j18_ref, emptyList(),
+            R.string.j18_lesson_m, R.string.j18_lesson_f, R.string.j18_action_m, R.string.j18_action_f, R.string.j18_question_m, R.string.j18_question_f),
+        JourneyDay(19, R.string.j19_title, R.string.j19_text, R.string.j19_ref, emptyList(),
+            R.string.j19_lesson_m, R.string.j19_lesson_f, R.string.j19_action_m, R.string.j19_action_f, R.string.j19_question_m, R.string.j19_question_f),
+        JourneyDay(20, R.string.j20_title, R.string.j20_text, R.string.j20_ref, emptyList(),
+            R.string.j20_lesson_m, R.string.j20_lesson_f, R.string.j20_action_m, R.string.j20_action_f, R.string.j20_question_m, R.string.j20_question_f,
+            link = JourneyLink.PARTNER),
+        JourneyDay(21, R.string.j21_title, R.string.j21_text, R.string.j21_ref, emptyList(),
+            R.string.j21_lesson_m, R.string.j21_lesson_f, R.string.j21_action_m, R.string.j21_action_f, R.string.j21_question_m, R.string.j21_question_f,
+            answersOf = (15..20).toList(), ayah = true),
+        JourneyDay(22, R.string.j22_title, R.string.j22_text, R.string.j22_ref, listOf("029045"),
+            R.string.j22_lesson_m, R.string.j22_lesson_f, R.string.j22_action_m, R.string.j22_action_f, R.string.j22_question_m, R.string.j22_question_f),
+        JourneyDay(23, R.string.j23_title, R.string.j23_text, R.string.j23_ref, listOf("017009"),
+            R.string.j23_lesson_m, R.string.j23_lesson_f, R.string.j23_action_m, R.string.j23_action_f, R.string.j23_question_m, R.string.j23_question_f),
+        JourneyDay(24, R.string.j24_title, R.string.j24_text, R.string.j24_ref, emptyList(),
+            R.string.j24_lesson_m, R.string.j24_lesson_f, R.string.j24_action_m, R.string.j24_action_f, R.string.j24_question_m, R.string.j24_question_f),
+        JourneyDay(25, R.string.j25_title, R.string.j25_text, R.string.j25_ref, emptyList(),
+            R.string.j25_lesson_m, R.string.j25_lesson_f, R.string.j25_action_m, R.string.j25_action_f, R.string.j25_question_m, R.string.j25_question_f),
+        JourneyDay(26, R.string.j26_title, R.string.j26_text, R.string.j26_ref, emptyList(),
+            R.string.j26_lesson_m, R.string.j26_lesson_f, R.string.j26_action_m, R.string.j26_action_f, R.string.j26_question_m, R.string.j26_question_f),
+        JourneyDay(27, R.string.j27_title, R.string.j27_text, R.string.j27_ref, emptyList(),
+            R.string.j27_lesson_m, R.string.j27_lesson_f, R.string.j27_action_m, R.string.j27_action_f, R.string.j27_question_m, R.string.j27_question_f,
+            link = JourneyLink.TASBEEH),
+        JourneyDay(28, R.string.j28_title, R.string.j28_text, R.string.j28_ref, listOf("016097"),
+            R.string.j28_lesson_m, R.string.j28_lesson_f, R.string.j28_action_m, R.string.j28_action_f, R.string.j28_question_m, R.string.j28_question_f,
+            answersOf = (22..27).toList()),
+        JourneyDay(29, R.string.j29_title, R.string.j29_text, R.string.j29_ref, listOf("091009", "091010"),
+            R.string.j29_lesson_m, R.string.j29_lesson_f, R.string.j29_action_m, R.string.j29_action_f, R.string.j29_question_m, R.string.j29_question_f,
+            link = JourneyLink.VOICE),
+        JourneyDay(30, R.string.j30_title, R.string.j30_text, R.string.j30_ref, emptyList(),
+            R.string.j30_lesson_m, R.string.j30_lesson_f, R.string.j30_action_m, R.string.j30_action_f, R.string.j30_question_m, R.string.j30_question_f),
+        JourneyDay(31, R.string.j31_title, R.string.j31_text, R.string.j31_ref, listOf("012090"),
+            R.string.j31_lesson_m, R.string.j31_lesson_f, R.string.j31_action_m, R.string.j31_action_f, R.string.j31_question_m, R.string.j31_question_f,
+            textF = R.string.j31_text_f, refF = R.string.j31_ref_f, audioF = listOf("066012")),
+        JourneyDay(32, R.string.j32_title, R.string.j32_text, R.string.j32_ref, emptyList(),
+            R.string.j32_lesson_m, R.string.j32_lesson_f, R.string.j32_action_m, R.string.j32_action_f, R.string.j32_question_m, R.string.j32_question_f),
+        JourneyDay(33, R.string.j33_title, R.string.j33_text, R.string.j33_ref, emptyList(),
+            R.string.j33_lesson_m, R.string.j33_lesson_f, R.string.j33_action_m, R.string.j33_action_f, R.string.j33_question_m, R.string.j33_question_f),
+        JourneyDay(34, R.string.j34_title, R.string.j34_text, R.string.j34_ref, emptyList(),
+            R.string.j34_lesson_m, R.string.j34_lesson_f, R.string.j34_action_m, R.string.j34_action_f, R.string.j34_question_m, R.string.j34_question_f),
+        JourneyDay(35, R.string.j35_title, R.string.j35_text, R.string.j35_ref, listOf("033035"),
+            R.string.j35_lesson_m, R.string.j35_lesson_f, R.string.j35_action_m, R.string.j35_action_f, R.string.j35_question_m, R.string.j35_question_f,
+            answersOf = (29..34).toList()),
+        JourneyDay(36, R.string.j36_title, R.string.j36_text, R.string.j36_ref, emptyList(),
+            R.string.j36_lesson_m, R.string.j36_lesson_f, R.string.j36_action_m, R.string.j36_action_f, R.string.j36_question_m, R.string.j36_question_f),
+        JourneyDay(37, R.string.j37_title, R.string.j37_text, R.string.j37_ref, listOf("030021"),
+            R.string.j37_lesson_m, R.string.j37_lesson_f, R.string.j37_action_m, R.string.j37_action_f, R.string.j37_question_m, R.string.j37_question_f),
+        JourneyDay(38, R.string.j38_title, R.string.j38_text, R.string.j38_ref, listOf("003133"),
+            R.string.j38_lesson_m, R.string.j38_lesson_f, R.string.j38_action_m, R.string.j38_action_f, R.string.j38_question_m, R.string.j38_question_f),
+        JourneyDay(39, R.string.j39_title, R.string.j39_text, R.string.j39_ref, emptyList(),
+            R.string.j39_lesson_m, R.string.j39_lesson_f, R.string.j39_action_m, R.string.j39_action_f, R.string.j39_question_m, R.string.j39_question_f),
+        JourneyDay(40, R.string.j40_title, R.string.j40_text, R.string.j40_ref, listOf("007142"),
+            R.string.j40_lesson_m, R.string.j40_lesson_f, R.string.j40_action_m, R.string.j40_action_f, R.string.j40_question_m, R.string.j40_question_f,
+            answersOf = listOf(1) + (36..39).toList()),
+    )
+
+    fun day(n: Int): JourneyDay? = days.getOrNull(n - 1)?.takeIf { it.n == n }
+}

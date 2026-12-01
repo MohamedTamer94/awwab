@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+import { useTranslations, localPath, type Lang } from '../i18n/ui';
+interface Props { lang?: Lang; setup?: boolean }
+const { lang = 'ar', setup = true } = Astro.props;
+const t = useTranslations(lang);
+---
+<div class="cta">
+  <div class="buttons">
+    <a class="btn btn-primary" href={localPath(lang, '/download/')}><Icon name="download" />{t('download.cta')}</a>
+    {setup && <a class="btn btn-quiet" href={localPath(lang, '/setup/')}>{t('nav.setup')}</a>}
+  </div>
+  <ul class="meta">
+    <li>{t('meta.android')}</li>
+    <li>{t('meta.free')}</li>
+    <li>{t('meta.noAccount')}</li>
+  </ul>
+</div>
+<style>
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .meta { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 4px 0; color: var(--muted); font-size: 0.95rem; }
+  .meta li + li::before { content: '·'; margin-inline: 0.7em; color: var(--mark); font-weight: 700; }
+</style>

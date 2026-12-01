@@ -1,0 +1,53 @@
+/* Awwab image filter: every image starts blurred until the app has checked it. */
+html:not([data-aw-off]) img:not([data-aw]) { filter: blur(22px) !important; }
+html:not([data-aw-off]) img[data-aw="blur"] {
+  filter: blur(26px) saturate(0.5) !important;
+  -webkit-touch-callout: none !important; user-select: none !important; -webkit-user-drag: none !important;
+}
+html:not([data-aw-off]) img[data-aw="block"] { filter: blur(44px) grayscale(1) brightness(0.35) !important; pointer-events: none !important; }
+
+/* Videos: the same, checked one frame a second while they play. */
+html[data-aw-video]:not([data-aw-off]) video:not([data-aw]) { filter: blur(22px) !important; }
+html[data-aw-video]:not([data-aw-off]) video[data-aw="blur"] { filter: blur(26px) saturate(0.5) !important; }
+html[data-aw-video]:not([data-aw-off]) video[data-aw="block"] { filter: blur(44px) grayscale(1) brightness(0.35) !important; pointer-events: none !important; }
+
+/* Hold-to-reveal ring, drawn over the image while the finger stays down. */
+#aw-hold {
+  position: fixed; z-index: 2147483647; pointer-events: none; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 10px; font: 600 15px/1.5 system-ui, sans-serif;
+  color: #fff; text-align: center; direction: rtl; padding: 8px; box-sizing: border-box; overflow: hidden;
+  background: rgba(15, 26, 36, 0.55); border-radius: 12px;
+}
+#aw-hold .ring { width: 64px; height: 64px; border-radius: 50%;
+  -webkit-mask: radial-gradient(circle, transparent 25px, #000 26px); mask: radial-gradient(circle, transparent 25px, #000 26px); }
+
+/* Person-area blur: the image shows, soft patches cover just the people (drawn in a fixed layer). */
+#aw-layer { position: fixed; inset: 0; pointer-events: none; z-index: 2147483646; overflow: hidden; }
+#aw-layer .aw-patch {
+  position: absolute; border-radius: 14px; pointer-events: none;
+  -webkit-backdrop-filter: blur(24px) saturate(0.5); backdrop-filter: blur(24px) saturate(0.5);
+  background: rgba(40, 52, 46, 0.28);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #aw-layer .aw-patch { background: rgb(60, 72, 66); }
+}
+
+#aw-toast {
+  position: fixed; z-index: 2147483647; left: 50%; bottom: 24px; transform: translateX(-50%);
+  max-width: calc(100vw - 48px); padding: 10px 16px; border-radius: 12px; pointer-events: none;
+  background: rgba(15, 26, 36, 0.92); color: #fff; font: 600 14px/1.5 system-ui, sans-serif; direction: rtl; text-align: center;
+}
+
+
+/* A stopped video: what happened, and two ways on (skip ahead, or leave). */
+#aw-vstop {
+  position: fixed; z-index: 2147483647; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; padding: 12px; box-sizing: border-box; border-radius: 12px; direction: rtl; text-align: center;
+  background: rgba(15, 26, 36, 0.92); color: #fff; font: 600 15px/1.5 system-ui, sans-serif;
+}
+#aw-vstop .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+#aw-vstop button {
+  font: 600 14px/1 system-ui, sans-serif; padding: 10px 16px; border-radius: 20px; border: 0;
+  background: #e8f1ec; color: #12321f;
+}
+#aw-vstop button.back { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.6); }

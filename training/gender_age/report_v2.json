@@ -1,0 +1,246 @@
+{
+ "n_test": 19688,
+ "accuracy_faces": 0.8958371371188607,
+ "confusion_faces": [
+  [
+   4494,
+   250,
+   164,
+   17,
+   3
+  ],
+  [
+   194,
+   4105,
+   33,
+   138,
+   1
+  ],
+  [
+   65,
+   27,
+   711,
+   60,
+   1
+  ],
+  [
+   6,
+   100,
+   82,
+   503,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ ],
+ "accuracy_bodies": 0.8566521639569499,
+ "confusion_bodies": [
+  [
+   2456,
+   377,
+   0,
+   0,
+   167
+  ],
+  [
+   429,
+   2099,
+   0,
+   0,
+   206
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   34,
+   39,
+   0,
+   0,
+   2927
+  ]
+ ],
+ "accuracy_all": 0.8784538805363673,
+ "confusion_all": [
+  [
+   6950,
+   627,
+   164,
+   17,
+   170
+  ],
+  [
+   623,
+   6204,
+   33,
+   138,
+   207
+  ],
+  [
+   65,
+   27,
+   711,
+   60,
+   1
+  ],
+  [
+   6,
+   100,
+   82,
+   503,
+   0
+  ],
+  [
+   34,
+   39,
+   0,
+   0,
+   2927
+  ]
+ ],
+ "gender_accuracy_faces": 0.9386525470147891,
+ "gender_accuracy_bodies": 0.8432159051273108,
+ "other_at_0.5": {
+  "non_people_recognised": 0.971,
+  "people_called_other": 0.0186,
+  "women_called_other": 0.0247
+ },
+ "other_at_0.6": {
+  "non_people_recognised": 0.966,
+  "people_called_other": 0.0156,
+  "women_called_other": 0.0205
+ },
+ "other_at_0.7": {
+  "non_people_recognised": 0.9593,
+  "people_called_other": 0.0121,
+  "women_called_other": 0.0154
+ },
+ "other_at_0.8": {
+  "non_people_recognised": 0.9437,
+  "people_called_other": 0.0084,
+  "women_called_other": 0.0104
+ },
+ "gender_accuracy_small_faces": 0.9329012232974256,
+ "gender_accuracy_small_bodies": 0.8304848273456574,
+ "small_bodies_men_blurred_at_0.85": 0.521,
+ "small_bodies_women_passing_at_0.85": 0.0296,
+ "safety": [
+  {
+   "child_t": 0.8,
+   "gender_t": 0.7,
+   "adults_wrongly_shown_as_children": 0.0133,
+   "children_recognised": 0.7775,
+   "women_wrongly_shown_to_men": 0.0476,
+   "men_wrongly_shown_to_women": 0.0396,
+   "unsure_share": 0.1059
+  },
+  {
+   "child_t": 0.8,
+   "gender_t": 0.8,
+   "adults_wrongly_shown_as_children": 0.0133,
+   "children_recognised": 0.7775,
+   "women_wrongly_shown_to_men": 0.029,
+   "men_wrongly_shown_to_women": 0.0259,
+   "unsure_share": 0.1687
+  },
+  {
+   "child_t": 0.8,
+   "gender_t": 0.9,
+   "adults_wrongly_shown_as_children": 0.0133,
+   "children_recognised": 0.7775,
+   "women_wrongly_shown_to_men": 0.0105,
+   "men_wrongly_shown_to_women": 0.0114,
+   "unsure_share": 0.2826
+  },
+  {
+   "child_t": 0.9,
+   "gender_t": 0.7,
+   "adults_wrongly_shown_as_children": 0.0081,
+   "children_recognised": 0.6695,
+   "women_wrongly_shown_to_men": 0.0484,
+   "men_wrongly_shown_to_women": 0.0399,
+   "unsure_share": 0.1079
+  },
+  {
+   "child_t": 0.9,
+   "gender_t": 0.8,
+   "adults_wrongly_shown_as_children": 0.0081,
+   "children_recognised": 0.6695,
+   "women_wrongly_shown_to_men": 0.0297,
+   "men_wrongly_shown_to_women": 0.0261,
+   "unsure_share": 0.1717
+  },
+  {
+   "child_t": 0.9,
+   "gender_t": 0.9,
+   "adults_wrongly_shown_as_children": 0.0081,
+   "children_recognised": 0.6695,
+   "women_wrongly_shown_to_men": 0.0108,
+   "men_wrongly_shown_to_women": 0.0115,
+   "unsure_share": 0.2878
+  },
+  {
+   "child_t": 0.95,
+   "gender_t": 0.7,
+   "adults_wrongly_shown_as_children": 0.0024,
+   "children_recognised": 0.382,
+   "women_wrongly_shown_to_men": 0.049,
+   "men_wrongly_shown_to_women": 0.0402,
+   "unsure_share": 0.1097
+  },
+  {
+   "child_t": 0.95,
+   "gender_t": 0.8,
+   "adults_wrongly_shown_as_children": 0.0024,
+   "children_recognised": 0.382,
+   "women_wrongly_shown_to_men": 0.0303,
+   "men_wrongly_shown_to_women": 0.0265,
+   "unsure_share": 0.1744
+  },
+  {
+   "child_t": 0.95,
+   "gender_t": 0.9,
+   "adults_wrongly_shown_as_children": 0.0024,
+   "children_recognised": 0.382,
+   "women_wrongly_shown_to_men": 0.0112,
+   "men_wrongly_shown_to_women": 0.0117,
+   "unsure_share": 0.2934
+  }
+ ],
+ "gender_accuracy_by_race": {
+  "East Asian": 0.9245,
+  "Black": 0.9062,
+  "White": 0.9381,
+  "Latino_Hispanic": 0.9513,
+  "Indian": 0.9637,
+  "Southeast Asian": 0.9293,
+  "Middle Eastern": 0.962
+ },
+ "gender_age.onnx_size_bytes": 6102573,
+ "gender_age.onnx_max_diff": 0.8513585925102234,
+ "gender_age.onnx_top_agree": 0.9188118811881189,
+ "labels": [
+  "man",
+  "woman",
+  "boy",
+  "girl",
+  "other"
+ ],
+ "input": "1x3x224x224, RGB, padded to square, resized, ImageNet mean/std; outputs man, woman, boy, girl, other"
+}

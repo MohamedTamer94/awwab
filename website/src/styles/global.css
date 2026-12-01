@@ -1,0 +1,210 @@
+/* Tokens copied from the app (ui/theme/Color.kt) so the site and the app read as one thing. */
+:root {
+  --green-700: #2f6b4f;
+  --green-600: #3d8062;
+  --green-800: #24553e;
+  --green-100: #dcebe1;
+  --sand-50: #f7f3ea;
+  --sand-100: #efe8d8;
+  --sand-200: #e3d9c3;
+  --ink-900: #1e2a24;
+  --ink-600: #56615b;
+  --gold-600: #b8893b;
+  --gold-700: #8a6526;
+  --gold-100: #f3e6cc;
+  --night-900: #0f1a24;
+  --night-800: #172532;
+  --night-700: #213242;
+  --night-600: #2c4053;
+  --mint-300: #8fcdae;
+  --gold-300: #d9b26a;
+  --moon-100: #e9e4d8;
+  --moon-400: #a9b2b8;
+
+  /* Roles (day). */
+  --bg: var(--sand-50);
+  --field: var(--sand-100);
+  --field-2: var(--sand-200);
+  --text: var(--ink-900);
+  --muted: var(--ink-600);
+  --line: #d8ccb2;
+  --accent: var(--green-700);
+  --accent-hover: var(--green-800);
+  --on-accent: #fbf8f1;
+  --mark: var(--gold-600);
+  --mark-text: var(--gold-700);
+  --tint: var(--green-100);
+
+  --font: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', Tahoma, sans-serif;
+  --quran: 'Amiri Quran', 'Amiri', serif;
+  --radius: 28px;
+  --radius-s: 16px;
+  --wrap: 1160px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--night-900);
+    --field: var(--night-800);
+    --field-2: var(--night-700);
+    --text: var(--moon-100);
+    --muted: var(--moon-400);
+    --line: #2f4256;
+    --accent: var(--mint-300);
+    --accent-hover: #a7dcc1;
+    --on-accent: #0f2a1e;
+    --mark: var(--gold-300);
+    --mark-text: var(--gold-300);
+    --tint: #18352a;
+  }
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 96px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1.125rem;
+  line-height: 1.85;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.35;
+  margin: 0 0 0.5em;
+  text-wrap: balance;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+h1 { font-size: clamp(2.1rem, 1.3rem + 3.6vw, 3.9rem); line-height: 1.28; }
+h2 { font-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.5rem); }
+h3 { font-size: 1.3rem; font-weight: 600; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+
+a { color: var(--accent); text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+a:hover { color: var(--accent-hover); text-decoration-thickness: 2px; }
+
+img, svg { display: block; max-width: 100%; }
+
+::selection { background: var(--gold-100); color: var(--ink-900); }
+
+:focus-visible {
+  outline: 3px solid var(--mark);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+html { scrollbar-color: var(--field-2) var(--bg); }
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.prose { max-width: 68ch; }
+.prose h2 { margin-top: 2.2em; font-size: clamp(1.45rem, 1.2rem + 1vw, 1.9rem); }
+.prose h3 { margin-top: 1.8em; }
+.prose ul, .prose ol { padding-inline-start: 1.3em; margin: 0 0 1.2em; }
+.prose ol { list-style-type: arabic-indic; }
+:lang(en) .prose ol { list-style-type: decimal; }
+.prose li { margin-bottom: 0.45em; }
+.prose li::marker { color: var(--mark); }
+.prose strong { font-weight: 600; }
+.prose blockquote {
+  margin: 1.6em 0;
+  padding: 1.1em 1.4em;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+}
+.prose code {
+  font-family: ui-monospace, 'Cascadia Mono', monospace;
+  font-size: 0.85em;
+  background: var(--field);
+  padding: 0.1em 0.4em;
+  border-radius: 6px;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.ayah {
+  font-family: var(--quran);
+  font-size: 1.55em;
+  line-height: 2.1;
+  color: var(--accent);
+}
+.ayah-ref { display: block; font-size: 0.85rem; color: var(--mark-text); margin-top: 0.3em; }
+
+.lead { font-size: 1.25rem; color: var(--muted); line-height: 1.8; }
+.muted { color: var(--muted); }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 56px;
+  padding: 0.55em 1.6em;
+  border-radius: 18px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 6px 18px -8px rgb(36 85 62 / 0.55);
+}
+.btn-primary:hover { background: var(--accent-hover); color: var(--on-accent); transform: translateY(-1px); box-shadow: 0 10px 24px -10px rgb(36 85 62 / 0.6); }
+.btn-primary:active { transform: translateY(0); }
+.btn-quiet { border-color: var(--line); color: var(--text); background: transparent; }
+.btn-quiet:hover { background: var(--field); color: var(--text); }
+.btn[aria-disabled='true'] { background: var(--field-2); color: var(--muted); box-shadow: none; cursor: default; transform: none; }
+.btn svg { width: 1.2em; height: 1.2em; flex: none; }
+
+/* A phone screenshot, framed like the device it came from. */
+.phone {
+  position: relative;
+  border-radius: 34px;
+  padding: 7px;
+  background: #1b2420;
+  box-shadow: 0 30px 60px -28px rgb(30 42 36 / 0.45), 0 2px 6px rgb(30 42 36 / 0.12);
+}
+.phone img { border-radius: 28px; width: 100%; height: auto; }
+@media (prefers-color-scheme: dark) {
+  .phone { background: #05090d; box-shadow: 0 30px 60px -28px rgb(0 0 0 / 0.8), 0 0 0 1px #24364a; }
+}
+
+.section { padding-block: clamp(64px, 9vw, 120px); }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.ltr { direction: ltr; unicode-bidi: isolate; }

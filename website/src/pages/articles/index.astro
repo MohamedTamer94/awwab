@@ -1,0 +1,42 @@
+---
+import { withBase } from '../../site';
+import Page from '../../layouts/Page.astro';
+import Icon from '../../components/Icon.astro';
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('articles', (a) => a.data.lang === 'ar'))
+  .sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
+const fmt = new Intl.DateTimeFormat('ar-u-nu-arab', { dateStyle: 'long' });
+---
+<Page
+  title="مقالات عن الحماية والتعافي"
+  heading="مقالات"
+  description="مقالات عملية بالعربية عن حجب المحتوى الإباحي على أندرويد، وحماية هواتف الأبناء، وترك الإباحية بطريقة إسلامية بلا يأس."
+  lead="شرح عملي للحماية، وخطوات للتعافي، بلا تخويف ولا فضيحة."
+  breadcrumbs={[{ name: 'مقالات', path: '/articles/' }]}
+>
+  <ul class="list">
+    {articles.map((a) => (
+      <li>
+        <a href={withBase(`/articles/${a.id}/`)}>
+          <h2>{a.data.title}</h2>
+          <p>{a.data.excerpt}</p>
+          <span class="meta"><time datetime={a.data.published.toISOString()}>{fmt.format(a.data.published)}</time><span class="go">اقرأ المقال <Icon name="arrow" /></span></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Page>
+
+<style>
+  .list { list-style: none; margin: 0; padding: 0; max-width: 820px; border-top: 1px solid var(--line); }
+  .list li { border-bottom: 1px solid var(--line); }
+  .list a { display: block; padding-block: 28px; text-decoration: none; color: var(--text); }
+  .list h2 { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem); margin-bottom: 0.35em; transition: color 200ms var(--ease-out); }
+  .list p { color: var(--muted); margin-bottom: 0.8em; max-width: 64ch; }
+  .meta { display: flex; justify-content: space-between; gap: 16px; font-size: 0.95rem; color: var(--muted); }
+  .go { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 600; }
+  .go :global(svg) { width: 18px; height: 18px; transition: transform 200ms var(--ease-out); }
+  .list a:hover h2 { color: var(--accent); }
+  .list a:hover .go :global(svg) { transform: translateX(-4px); }
+</style>

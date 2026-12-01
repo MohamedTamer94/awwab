@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Practices that help: fasting plan, Duha, Friday review. -->
+<resources>
+    <string name="channel_practice">العبادات</string>
+    <string name="pr_title">عبادات تعين</string>
+    <string name="pr_row">الصيام، والضحى، ومراجعة الجمعة</string>
+    <string name="pr_body_m">عبادات صغيرة ثابتة تملأ الفراغ وتقوّي القلب. فعّل ما يناسبك منها فقط.</string>
+    <string name="pr_body_f">عبادات صغيرة ثابتة تملأ الفراغ وتقوّي القلب. فعّلي ما يناسبكِ منها فقط.</string>
+
+    <!-- Fasting -->
+    <string name="pr_fast_title">خطة الصيام</string>
+    <string name="pr_fast_hadith">«فعليه بالصوم فإنه له وجاء»، متفق عليه</string>
+    <string name="pr_fast_monthu">الإثنين والخميس</string>
+    <string name="pr_fast_white">الأيام البيض (١٣ و١٤ و١٥ من كل شهر هجري)</string>
+    <string name="pr_fast_reminder">التذكير في الليلة التي قبله</string>
+    <string name="pr_fast_note">حسب تقويم أم القرى، وقد يختلف يومًا عن بلدك. لا يقترح أوّاب صيام العيدين وأيام التشريق، ولا يذكّر في رمضان.</string>
+    <string name="pr_excuse_title">أيام العذر</string>
+    <string name="pr_excuse_body">يوقف تذكير الصيام والضحى، ويعود وحده بعد ١٠ أيام، أو حين توقفينه.</string>
+    <string name="pr_excuse_on">موقوف منذ %1$s</string>
+
+    <!-- Duha -->
+    <string name="pr_duha_title">صلاة الضحى</string>
+    <string name="pr_duha_hadith">«يصبح على كل سُلامى من أحدكم صدقة… ويجزئ من ذلك ركعتان يركعهما من الضحى»، رواه مسلم</string>
+    <string name="pr_duha_on">تذكير يومي</string>
+    <string name="pr_duha_time">وقت التذكير</string>
+
+    <!-- Friday -->
+    <string name="pr_friday_title">مراجعة الجمعة</string>
+    <string name="pr_friday_body_m">بعد صلاة الجمعة: أسبوعك بالأرقام، وثلاثة أسئلة، وتذكير بسورة الكهف. خمس دقائق.</string>
+    <string name="pr_friday_body_f">بعد صلاة الجمعة: أسبوعكِ بالأرقام، وثلاثة أسئلة، وتذكير بسورة الكهف. خمس دقائق.</string>
+    <string name="pr_friday_on">تذكير كل جمعة بعد الصلاة</string>
+    <string name="pr_friday_open">افتح مراجعة هذا الأسبوع</string>
+
+    <!-- Notifications (discreet) -->
+    <string name="pr_notify_fast">غدًا يوم صيام. جهّز سحورك وانوِ.</string>
+    <string name="pr_notify_fast_white">غدًا من الأيام البيض. جهّز سحورك وانوِ.</string>
+    <string name="pr_notify_fast_f">غدًا يوم صيام. جهّزي سحوركِ وانوي.</string>
+    <string name="pr_notify_fast_white_f">غدًا من الأيام البيض. جهّزي سحوركِ وانوي.</string>
+    <string name="pr_notify_duha">وقت الضحى: ركعتان.</string>
+    <string name="pr_notify_friday_m">مراجعة أسبوعك: خمس دقائق.</string>
+    <string name="pr_notify_friday_f">مراجعة أسبوعكِ: خمس دقائق.</string>
+
+    <!-- Home card -->
+    <string name="pr_card_fast_today">اليوم يوم صيام</string>
+    <string name="pr_card_fast_white">اليوم من الأيام البيض</string>
+    <string name="pr_card_fast_q_m">هل أنت صائم اليوم؟</string>
+    <string name="pr_card_fast_q_f">هل أنتِ صائمة اليوم؟</string>
+    <string name="pr_card_fasting_m">صائم</string>
+    <string name="pr_card_fasting_f">صائمة</string>
+    <string name="pr_card_not_today">ليس اليوم</string>
+    <string name="pr_card_fast_tomorrow_m">غدًا يوم صيام: انوِ، وجهّز سحورك.</string>
+    <string name="pr_card_fast_tomorrow_f">غدًا يوم صيام: انوي، وجهّزي سحوركِ.</string>
+    <string name="pr_card_fast_done_m">تقبّل الله صيامك.</string>
+    <string name="pr_card_fast_done_f">تقبّل الله صيامكِ.</string>
+    <string name="pr_card_duha">صلاة الضحى</string>
+    <string name="pr_card_duha_q">ركعتان تجزئان عن صدقة كل مفصل.</string>
+    <string name="pr_card_duha_done">صلّيتُها</string>
+    <string name="pr_card_friday">مراجعة الجمعة</string>
+    <string name="pr_card_friday_body_m">خمس دقائق تنظر فيها إلى أسبوعك.</string>
+    <string name="pr_card_friday_body_f">خمس دقائق تنظرين فيها إلى أسبوعكِ.</string>
+
+    <!-- Friday review -->
+    <string name="fr_title">مراجعة الجمعة</string>
+    <string name="fr_week">آخر سبعة أيام</string>
+    <string name="fr_urges_passed">رغبات مرّت</string>
+    <string name="fr_slips">تعثّر</string>
+    <string name="fr_steps">أيام من الأربعين</string>
+    <string name="fr_fasts">أيام صيام</string>
+    <string name="fr_duha">ضحى</string>
+    <string name="fr_checkins">متابعة يومية</string>
+    <string name="fr_last_week_m">قلتَ الجمعة الماضية إنك ستفعل:</string>
+    <string name="fr_last_week_f">قلتِ الجمعة الماضية إنكِ ستفعلين:</string>
+    <string name="fr_kahf">«مَن قرأ سورة الكهف يوم الجمعة أضاء له من النور ما بين الجمعتين»</string>
+    <string name="fr_kahf_ref">رواه الحاكم والبيهقي</string>
+    <string name="fr_salawat_m">وأكثِر اليوم من الصلاة على النبي ﷺ، وادعُ في آخر ساعة بعد العصر، فهي ساعة إجابة.</string>
+    <string name="fr_salawat_f">وأكثري اليوم من الصلاة على النبي ﷺ، وادعي في آخر ساعة بعد العصر، فهي ساعة إجابة.</string>
+    <string name="fr_q1_m">ما الذي نجح معك هذا الأسبوع؟</string>
+    <string name="fr_q1_f">ما الذي نجح معكِ هذا الأسبوع؟</string>
+    <string name="fr_q2_m">أين كانت أصعب لحظة؟ وماذا تعلّمت منها؟</string>
+    <string name="fr_q2_f">أين كانت أصعب لحظة؟ وماذا تعلّمتِ منها؟</string>
+    <string name="fr_q3_m">ما الشيء الواحد الذي ستفعله الأسبوع القادم؟</string>
+    <string name="fr_q3_f">ما الشيء الواحد الذي ستفعلينه الأسبوع القادم؟</string>
+    <string name="fr_finish">حفظ المراجعة</string>
+    <string name="fr_saved">حُفظت مراجعة هذا الأسبوع.</string>
+    <string name="fr_slip_note_m">التعثّر جزء من الطريق، لا نهايته. المهم ما تعلّمته منه.</string>
+    <string name="fr_slip_note_f">التعثّر جزء من الطريق، لا نهايته. المهم ما تعلّمتِه منه.</string>
+</resources>

@@ -1,0 +1,60 @@
+---
+import Logo from './Logo.astro';
+import { useTranslations, localPath, type Lang } from '../i18n/ui';
+import { REPO, TELEGRAM } from '../site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const p = (s: string) => localPath(lang, s);
+---
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div class="about">
+      <a class="brand" href={p('/')}><Logo size={34} /><span>{t('site.name')}</span></a>
+      <p>{t('footer.about')}</p>
+      <p class="tag">{t('site.tagline')}</p>
+    </div>
+    <nav aria-label={t('footer.pages')}>
+      <h2>{t('footer.pages')}</h2>
+      <ul>
+        <li><a href={p('/download/')}>{t('nav.download')}</a></li>
+        <li><a href={p('/setup/')}>{t('nav.setup')}</a></li>
+        <li><a href={p('/parents/')}>{t('nav.parents')}</a></li>
+        <li><a href={p('/faq/')}>{t('nav.faq')}</a></li>
+        <li><a href={p('/articles/')}>{t('nav.articles')}</a></li>
+      </ul>
+    </nav>
+    <nav aria-label={t('footer.more')}>
+      <h2>{t('footer.more')}</h2>
+      <ul>
+        <li><a href={p('/privacy/')}>{t('footer.privacy')}</a></li>
+        <li><a href={p('/contribute/')}>{t('footer.contribute')}</a></li>
+        <li><a href={p('/fortress/')}>{t('footer.fortress')}</a></li>
+        {REPO && <li><a href={`https://github.com/${REPO}`} rel="noopener">{t('footer.source')}</a></li>}
+        {TELEGRAM && <li><a href={TELEGRAM} rel="noopener">{t('footer.telegram')}</a></li>}
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap fine">
+    <p>{t('footer.noTracking')}</p>
+    <p>{t('footer.license')}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--field); border-top: 1px solid var(--line); padding-block: 56px 28px; margin-top: 0; }
+  .grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 1.3rem; margin-bottom: 12px; }
+  .about p { color: var(--muted); max-width: 44ch; font-size: 1rem; }
+  .tag { color: var(--mark-text) !important; font-weight: 500; }
+  h2 { font-size: 1rem; font-weight: 600; margin-bottom: 0.8em; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 1rem; }
+  nav a:hover { color: var(--text); text-decoration: underline; }
+  .fine { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .fine p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .about { grid-column: 1 / -1; }
+  }
+</style>

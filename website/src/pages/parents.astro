@@ -1,0 +1,93 @@
+---
+import Page from '../layouts/Page.astro';
+import Screen from '../components/Screen.astro';
+import Icon from '../components/Icon.astro';
+import guard from '../assets/screens/guard.webp';
+import settings from '../assets/screens/settings.webp';
+import { SITE_URL, withBase } from '../site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'حماية هاتف الأبناء من المحتوى الإباحي بتطبيق أوّاب',
+  inLanguage: 'ar',
+  url: `${SITE_URL}/parents/`,
+  dateModified: '2026-11-21',
+  author: { '@type': 'Organization', name: 'أوّاب' },
+};
+---
+<Page
+  title="حماية هاتف ابنك أو ابنتك من المحتوى الإباحي"
+  heading="لهاتف ابنك أو ابنتك"
+  description="دليل للأهل لحماية هواتف الأبناء من المحتوى الإباحي مجانًا بتطبيق أوّاب: المستوى الصارم، وحجب التطبيقات والمقاطع القصيرة، والحصن الذي يمنع الحذف وإعادة الضبط."
+  lead="هاتف في يد طفل أو مراهق هو باب مفتوح على كل شيء. أوّاب يغلق أخطر ما فيه، مجانًا، ودون أن يجمع عن أبنائك أي معلومة."
+  breadcrumbs={[{ name: 'للأهل', path: '/parents/' }]}
+  jsonLd={jsonLd}
+>
+  <div class="grid">
+    <article class="prose">
+      <h2>ما الذي يحجبه على هاتف الأبناء</h2>
+      <ul>
+        <li><strong>المواقع الإباحية</strong> في كل المتصفحات والتطبيقات، عبر فلتر الشبكة.</li>
+        <li><strong>البحث الآمن إجباري</strong> في جوجل ويوتيوب وبينج، فلا تظهر النتائج الفاضحة.</li>
+        <li><strong>الكلمات الفاحشة</strong> حين تُكتب في بحث أي تطبيق، بالعربية والفرانكو والإنجليزية.</li>
+        <li><strong>مقاطع يوتيوب القصيرة وريلز إنستغرام</strong>، حيث يظهر كثير مما لا يُبحث عنه.</li>
+        <li><strong>تطبيقات بعينها</strong> تختار حجبها بالكامل، مثل تيك توك.</li>
+        <li><strong>الصور الفاضحة</strong> في متصفح أوّاب، تُطمس على الهاتف قبل أن تُرى.</li>
+      </ul>
+
+      <h2>الإعداد في خمس خطوات</h2>
+      <ol>
+        <li>ثبّت أوّاب على هاتف ابنك أو ابنتك باتباع <a href={withBase('/setup/')}>دليل التفعيل</a>.</li>
+        <li>اختر <strong>مهلة تراجع ٧٢ ساعة</strong> عند الإعداد. هي المدة التي يجب انتظارها قبل أي إيقاف.</li>
+        <li>من <strong>الإعدادات ← الحماية</strong> اختر المستوى <strong>صارم</strong>.</li>
+        <li>من <strong>حجب التطبيقات</strong> اختر ما تريد منعه تمامًا.</li>
+        <li>فعّل <strong>الحصن</strong> ليمنع حذف التطبيق وإعادة ضبط المصنع والوضع الآمن. <a href={withBase('/setup/#fortress')}>خطوات الحصن</a>.</li>
+      </ol>
+
+      <h2>حماية، لا مراقبة</h2>
+      <p>أوّاب لا يرسل لك تقارير عما يفعله أبناؤك، ولا يريك ما يتصفحونه. هذا مقصود: المراقبة تكسر الثقة، والحماية تحفظها. فإن أردت أن تعرف، فالحوار أنفع من أي تطبيق.</p>
+      <p>تحدّث مع ابنك أو ابنتك قبل التثبيت عن سبب الحماية بهدوء، دون اتهام. قل إن هذا الحجب يحمي من محتوى يؤذي الكبار قبل الصغار، وإن الباب مفتوح للسؤال عن أي شيء رأوه.</p>
+
+      <h2>للأبناء الأكبر سنًا</h2>
+      <p>في أوّاب نصف ثانٍ للتعافي: حديقة تكبر بالأيام النظيفة، وخطوات للحظة الرغبة، وصفحة تبدأ بالرحمة بعد الزلّة. إن كان ابنك الشاب يعاني ويريد أن يترك، فدلّه على أوّاب واترك له خصوصيته، فلا شيء مما يسجّله فيه يغادر هاتفه.</p>
+    </article>
+
+    <aside class="shots" aria-label="صور من التطبيق">
+      <figure>
+        <Screen src={settings} sizes="(max-width: 960px) 46vw, 240px" alt="إعدادات الحماية: المستويات أساسي وموصى به وصارم، والحصن، وحجب التطبيقات، ومهلة التراجع" />
+        <figcaption>المستوى بضغطة واحدة</figcaption>
+      </figure>
+      <figure>
+        <Screen src={guard} sizes="(max-width: 960px) 46vw, 240px" alt="صفحة الحجب: آية من سورة النور وزر «نعم، تركتها لله»" />
+        <figcaption>ما يراه من يكتب كلمة محجوبة</figcaption>
+      </figure>
+    </aside>
+  </div>
+
+  <section class="share">
+    <h2>شارك أوّاب مع أهل تعرفهم</h2>
+    <p class="muted">الرابط يتحدث عن حماية الهاتف فقط، فمشاركته لا تكشف شيئًا عن أحد.</p>
+    <p class="link ltr">{SITE_URL.replace('https://', '')}/parents/</p>
+    <a class="btn btn-primary" href={withBase('/download/')}><Icon name="download" />تحميل أوّاب</a>
+  </section>
+</Page>
+
+<style>
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .prose h2:first-child { margin-top: 0; }
+  .shots { display: grid; gap: 32px; position: sticky; top: 104px; }
+  figure { margin: 0; }
+  figcaption { margin-top: 12px; text-align: center; color: var(--muted); font-size: 0.95rem; }
+  .share {
+    margin-top: clamp(48px, 6vw, 80px); padding: clamp(24px, 4vw, 48px);
+    background: var(--tint); border-radius: var(--radius);
+    display: grid; justify-items: start; gap: 4px;
+  }
+  .share h2 { margin-bottom: 0.2em; }
+  .share .link { font-weight: 600; font-size: 1.1rem; color: var(--accent); margin-bottom: 16px; }
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: 1fr; }
+    .shots { position: static; grid-template-columns: 1fr 1fr; max-width: 520px; }
+  }
+</style>

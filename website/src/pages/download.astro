@@ -1,0 +1,105 @@
+---
+import Page from '../layouts/Page.astro';
+import Icon from '../components/Icon.astro';
+import { latestRelease, releasesPage } from '../lib/release';
+import { arDigits } from '../i18n/ui';
+import { SITE_URL, MIN_ANDROID, TELEGRAM, REPO, BASE, withBase } from '../site';
+
+const release = await latestRelease();
+const apk = (f: 'arm64' | 'arm32') => release?.apks.find((a) => a.flavor === f);
+const mb = (bytes: number) => arDigits((bytes / 1_000_000).toFixed(0)) + ' م.ب';
+const date = release ? new Intl.DateTimeFormat('ar-u-nu-arab', { dateStyle: 'long' }).format(new Date(release.date)) : '';
+
+const builds = [
+  { flavor: 'arm64' as const, title: 'لمعظم الهواتف', note: 'نسخة ٦٤-بت. اخترها إن لم تكن متأكدًا.' },
+  { flavor: 'arm32' as const, title: 'للهواتف بنظام ٣٢-بت', note: 'لبعض الهواتف الاقتصادية والقديمة. جرّبها إن قال الهاتف إن التطبيق غير متوافق.' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'MobileApplication',
+  name: 'أوّاب',
+  alternateName: 'Awwab',
+  operatingSystem: `Android ${MIN_ANDROID}.0+`,
+  applicationCategory: 'SecurityApplication',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  ...(release ? { softwareVersion: release.tag.replace(/^v/, ''), datePublished: release.date } : {}),
+  downloadUrl: `${SITE_URL}/download/`,
+};
+---
+<Page
+  title="تحميل أوّاب لأندرويد"
+  heading="تحميل أوّاب"
+  description="حمّل أوّاب مجانًا لهواتف أندرويد ٨ فما فوق: نسخة ٦٤-بت لمعظم الهواتف ونسخة ٣٢-بت للهواتف القديمة، مع بصمة SHA-256 للتحقق من الملف."
+  lead="ملف واحد، مجاني، بلا حساب. أوّاب ليس على متجر Google Play، فيُثبَّت من هنا مباشرة، ودليل التفعيل يرافقك بعد ذلك."
+  breadcrumbs={[{ name: 'تحميل', path: '/download/' }]}
+  jsonLd={jsonLd}
+>
+  <section class="builds" aria-label="ملفات التحميل">
+    {builds.map((b) => {
+      const a = apk(b.flavor);
+      return (
+        <article class:list={['build', { main: b.flavor === 'arm64' }]}>
+          <h2>{b.title}</h2>
+          <p class="muted">{b.note}</p>
+          {a ? (
+            <>
+              <a class="btn btn-primary" href={a.url} download><Icon name="download" />تحميل {b.flavor === 'arm64' ? '٦٤-بت' : '٣٢-بت'}</a>
+              <p class="file ltr">{a.name} · <span dir="rtl">{mb(a.size)}</span></p>
+              {a.sha256 && <p class="sha"><span>SHA-256</span><code class="ltr">{a.sha256}</code></p>}
+            </>
+          ) : (
+            <span class="btn" aria-disabled="true">الإصدار الأول قريبًا</span>
+          )}
+        </article>
+      );
+    })}
+  </section>
+
+  {release ? (
+    <p class="release-meta">الإصدار <strong class="ltr">{release.tag}</strong>، نُشر في {date}. <a href={release.pageUrl} rel="noopener">ملاحظات الإصدار والملفات كلها على GitHub</a>.</p>
+  ) : (
+    <p class="release-meta">لم يُنشر الإصدار العام الأول بعد. {TELEGRAM ? <><a href={TELEGRAM} rel="noopener">تابع قناة تيليغرام</a> ليصلك خبره.</> : 'سيظهر هنا فور نشره.'}</p>
+  )}
+
+  <div class="notes prose">
+    <h2>قبل التثبيت</h2>
+    <ul>
+      <li><strong>أندرويد {arDigits(MIN_ANDROID)} أو أحدث.</strong> لا توجد نسخة للآيفون.</li>
+      <li><strong>سيطلب الهاتف السماح بالتثبيت من المتصفح.</strong> هذا طبيعي لأي تطبيق من خارج المتجر. الخطوات مع الصور في <a href={withBase('/setup/')}>دليل التفعيل</a>.</li>
+      <li><strong>قد يحذّر Play Protect من «تطبيق غير معروف».</strong> يحدث هذا مع التطبيقات التي لا تأتي من المتجر، ويطلب أوّاب صلاحيات قوية (VPN وإمكانية الوصول) لأن الحجب يحتاجها.</li>
+    </ul>
+
+    <h2>لماذا ليس على Google Play؟</h2>
+    <p>سياسات المتجر تقيّد استخدام خدمة إمكانية الوصول وخدمة VPN ووضع مالك الجهاز، وهذه بالضبط ما يجعل الحماية صعبة التجاوز. فاخترنا التوزيع المباشر من هذا الموقع ومن GitHub، والشيفرة مرخّصة بـ GPL-3.0 ليتحقق منها من شاء{REPO ? <>: <a href={`https://github.com/${REPO}`} rel="noopener">المصدر على GitHub</a></> : ' حين تُنشر مع الإصدار الأول'}.</p>
+
+    <h2>التحقق من الملف</h2>
+    <p>مع كل إصدار ملف <code>SHA256SUMS</code> فيه بصمة كل نسخة. إن أردت التأكد أن الملف لم يُعدَّل، قارن بصمته بالبصمة المعروضة هنا. والتحديث من داخل التطبيق يتحقق من البصمة ومن توقيع المطوّر تلقائيًا.</p>
+
+    <h2>التحديثات</h2>
+    <p>عند الإعداد يسألك أوّاب إن كنت تريد أن يتحقق من التحديثات مرة في اليوم. إن وافقت، ينزّلها من GitHub ويتحقق منها ثم يثبّتها. وإن رفضت، فارجع إلى هذه الصفحة{REPO ? <> أو إلى <a href={releasesPage()} rel="noopener">صفحة الإصدارات</a></> : null} بين حين وآخر.</p>
+  </div>
+</Page>
+
+<style>
+  .builds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .build {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(24px, 3vw, 36px);
+    display: flex; flex-direction: column; align-items: flex-start;
+  }
+  .build.main { background: var(--field); }
+  .build h2 { font-size: 1.45rem; margin-bottom: 0.2em; }
+  .build .muted { margin-bottom: 1.4em; }
+  .build .btn { margin-top: auto; }
+  .file { margin: 14px 0 0; font-size: 0.9rem; color: var(--muted); }
+  .sha { margin: 8px 0 0; display: grid; gap: 2px; width: 100%; }
+  .sha span { font-size: 0.8rem; color: var(--muted); }
+  .sha code { font-family: ui-monospace, 'Cascadia Mono', monospace; font-size: 0.78rem; word-break: break-all; color: var(--text); text-align: left; }
+  .release-meta { margin: 24px 0 0; color: var(--muted); }
+  .notes { margin-top: clamp(40px, 6vw, 72px); }
+  .notes h2:first-child { margin-top: 0; }
+  @media (max-width: 720px) { .builds { grid-template-columns: 1fr; } }
+</style>

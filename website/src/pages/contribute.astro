@@ -1,0 +1,51 @@
+---
+import Page from '../layouts/Page.astro';
+import { REPO, TELEGRAM } from '../site';
+
+const ways = [
+  { title: 'جرّبه على هاتفك وأخبرنا', body: 'كل شركة تكتب إعداداتها بكلمات مختلفة، والحارس يحتاج أن يعرفها. إن لم تعمل خطوة على هاتف شاومي أو أوبو أو بكسل أو غيرها، فصورة للشاشة تكفي.' },
+  { title: 'اكتب أو صوّر', body: 'شرح مصوّر قصير للتثبيت، أو مقال عن الحماية أو التعافي، أو تدقيق لغوي لنصوص التطبيق بصيغتي المذكر والمؤنث.' },
+  { title: 'ترجم', body: 'الموقع مبني ليستقبل الإنجليزية لاحقًا. ترجمة صفحاته ومقالاته تفتح أوّاب لمسلمين لا يقرؤون العربية.' },
+  { title: 'برمج', body: 'كوتلن وجتباك كومبوز للتطبيق، وأسترو لهذا الموقع. الشيفرة مفتوحة، والتعديلات الصغيرة الواضحة أسهل في المراجعة.' },
+  { title: 'انشره بين من تثق بهم', body: 'إمام مسجد، أو مستشار، أو معلم، أو مجموعة للأهل. تكلم عن الحماية، ودع التعافي يصل إلى من يحتاجه بهدوء.' },
+];
+---
+<Page
+  title="ساهم في أوّاب"
+  heading="ساهم معنا"
+  description="أوّاب مشروع مجاني مفتوح المصدر يقوم على المتطوعين. هكذا يمكنك أن تساعد: تجربة على هواتف مختلفة، أو كتابة، أو ترجمة، أو برمجة، أو نشر."
+  lead="أوّاب لا يكسب شيئًا ولا يبيع شيئًا. يعيش على وقت من يؤمن بفكرته، وأي مساعدة صغيرة تُحدث فرقًا."
+  breadcrumbs={[{ name: 'ساهم معنا', path: '/contribute/' }]}
+>
+  <ol class="ways">
+    {ways.map((w) => (
+      <li>
+        <h2>{w.title}</h2>
+        <p>{w.body}</p>
+      </li>
+    ))}
+  </ol>
+
+  <section class="reach">
+    <h2>كيف تتواصل</h2>
+    {(REPO || TELEGRAM) ? (
+      <ul>
+        {REPO && <li><a href={`https://github.com/${REPO}/issues`} rel="noopener">افتح موضوعًا على GitHub</a> للأخطاء والاقتراحات والتعديلات.</li>}
+        {TELEGRAM && <li><a href={TELEGRAM} rel="noopener">قناة تيليغرام</a> للأخبار والتواصل.</li>}
+      </ul>
+    ) : (
+      <p class="muted">المستودع العام وقناة تيليغرام في طريقهما. ستظهر روابطهما هنا فور فتحهما.</p>
+    )}
+  </section>
+</Page>
+
+<style>
+  .ways { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(32px, 5vw, 72px); max-width: 1000px; }
+  .ways li { padding-block: 28px; border-top: 1px solid var(--line); }
+  .ways h2 { font-size: 1.35rem; margin-bottom: 0.4em; }
+  .ways p { color: var(--muted); margin: 0; max-width: 46ch; }
+  .reach { margin-top: clamp(40px, 5vw, 64px); max-width: 68ch; }
+  .reach h2 { font-size: 1.5rem; }
+  .reach ul { padding-inline-start: 1.2em; }
+  @media (max-width: 720px) { .ways { grid-template-columns: 1fr; } }
+</style>

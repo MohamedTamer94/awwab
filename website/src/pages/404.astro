@@ -1,0 +1,25 @@
+---
+import { withBase } from '../site';
+import Base from '../layouts/Base.astro';
+import Rings from '../components/Rings.astro';
+---
+<Base title="الصفحة غير موجودة" description="لم نجد هذه الصفحة على موقع أوّاب." noindex>
+  <section class="wrap lost">
+    <Rings labels={false} class="lost-rings"><span class="num">٤٠٤</span></Rings>
+    <h1>لم نجد هذه الصفحة</h1>
+    <p class="lead">ربما تغيّر الرابط. وكلما رجعت، وجدت الطريق.</p>
+    <div class="links">
+      <a class="btn btn-primary" href={withBase('/')}>الصفحة الرئيسية</a>
+      <a class="btn btn-quiet" href={withBase('/setup/')}>دليل التفعيل</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lost { display: grid; justify-items: center; text-align: center; padding-block: clamp(48px, 8vw, 112px); }
+  .lost :global(.lost-rings) { width: 240px; margin-bottom: 24px; }
+  .lost :global(.lost-rings .device) { width: auto; }
+  .num { font-size: 2.2rem; font-weight: 700; color: var(--accent); }
+  .lead { max-width: 40ch; }
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
+</style>
