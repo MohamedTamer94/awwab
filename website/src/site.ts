@@ -22,3 +22,7 @@ export const TELEGRAM_GROUP = 'https://t.me/awwab_discussion';
 
 export const MIN_ANDROID = '8';
 export const LICENSE = 'GPL-3.0';
+
+/** The setup video on YouTube. The site shows our own thumbnail and loads YouTube's player only after a click. */
+export const YOUTUBE_ID = 'bjlo8b3dVMc';
+export const YOUTUBE_URL = `https://youtu.be/${YOUTUBE_ID}`;

@@ -1,0 +1,49 @@
+---
+// Click-to-load video: until someone presses play, the page makes no request to YouTube (our own thumbnail is shown).
+import Icon from './Icon.astro';
+import { YOUTUBE_ID, YOUTUBE_URL, withBase } from '../site';
+interface Props { title?: string }
+const { title = 'فيديو: تثبيت أوّاب خطوة بخطوة' } = Astro.props;
+---
+<figure class="video" id="video">
+  <button type="button" class="poster" data-yt={YOUTUBE_ID} aria-label={`تشغيل ${title}`} style={`background-image:url(${withBase('/video/setup-thumb.jpg')})`}>
+    <span class="play"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg><b>شغّل الفيديو</b></span>
+  </button>
+  <figcaption>
+    {title}، نحو ٥ دقائق. عند التشغيل يُحمَّل مشغّل YouTube، أو
+    <a href={YOUTUBE_URL} rel="noopener">شاهده مباشرة على YouTube</a>.
+  </figcaption>
+</figure>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('button.poster[data-yt]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+      f.title = b.getAttribute('aria-label') ?? '';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.className = 'frame';
+      b.replaceWith(f);
+    });
+  });
+</script>
+<style>
+  .video { margin: 0 0 clamp(36px, 5vw, 64px); max-width: 920px; }
+  .poster, .video :global(.frame) {
+    display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius); overflow: hidden;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+  }
+  .poster { position: relative; cursor: pointer; padding: 0; background-size: cover; background-position: center; }
+    .play {
+    position: absolute; z-index: 1; inset-block-end: 20px; inset-inline-start: 20px;
+    display: inline-flex; align-items: center; gap: 12px; padding: 12px 26px 12px 22px; border-radius: 999px;
+    background: var(--accent); color: var(--on-accent); font-size: 1.15rem; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s var(--ease-out);
+  }
+  .play b { font-weight: 600; }
+  .poster:hover .play, .poster:focus-visible .play { transform: scale(1.06); }
+  .poster:focus-visible { outline: 3px solid var(--mark); outline-offset: 4px; }
+  figcaption { margin-top: 12px; color: var(--muted); font-size: 0.98rem; line-height: 1.7; }
+  figcaption a { color: var(--accent); }
+</style>

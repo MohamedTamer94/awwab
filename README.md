@@ -11,6 +11,7 @@ Free, open-source Android protection against explicit content, with an Islamic, 
 [**Website · الموقع**](https://mohamedtamer94.github.io/awwab/) ·
 [**Download · تحميل**](https://github.com/MohamedTamer94/awwab/releases/latest) ·
 [**Setup guide · دليل التفعيل**](https://mohamedtamer94.github.io/awwab/setup/) ·
+[**Video · فيديو التثبيت**](https://youtu.be/bjlo8b3dVMc) ·
 [**Telegram · قناة تيليغرام**](https://t.me/awwab_app) ·
 [**Support group · مجموعة الدعم**](https://t.me/awwab_discussion)
 

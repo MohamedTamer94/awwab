@@ -6,7 +6,8 @@ import setupSteps from '../assets/screens/setup_steps.webp';
 import settings from '../assets/screens/settings.webp';
 import home from '../assets/screens/home.webp';
 import homeNight from '../assets/screens/home_night.webp';
-import { SITE_URL, withBase } from '../site';
+import { SITE_URL, withBase, YOUTUBE_URL } from '../site';
+import VideoEmbed from '../components/VideoEmbed.astro';
 
 const steps = [
   { id: 'download', name: 'تحميل الملف' },
@@ -19,7 +20,20 @@ const steps = [
   { id: 'fortress', name: 'الحصن (اختياري)' },
 ];
 
-const jsonLd = {
+const videoLd = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: 'ثبّت أوّاب خطوة بخطوة',
+  description: 'تحميل أوّاب وتثبيته من خارج متجر Google Play وتفعيل الحماية على أندرويد حتى تظهر شارة «محمي».',
+  thumbnailUrl: `${SITE_URL}/video/setup-thumb.jpg`,
+  uploadDate: '2026-12-01',
+  duration: 'PT5M28S',
+  inLanguage: 'ar',
+  contentUrl: YOUTUBE_URL,
+  embedUrl: 'https://www.youtube-nocookie.com/embed/bjlo8b3dVMc',
+};
+
+const techLd = {
   '@context': 'https://schema.org',
   '@type': 'TechArticle',
   headline: 'دليل تثبيت أوّاب وتفعيل الحماية على أندرويد',
@@ -28,6 +42,7 @@ const jsonLd = {
   dateModified: '2026-11-21',
   about: { '@type': 'MobileApplication', name: 'أوّاب', operatingSystem: 'Android' },
 };
+const jsonLd = [techLd, videoLd];
 ---
 <Page
   title="دليل تثبيت أوّاب وتفعيل الحماية خطوة بخطوة"
@@ -37,6 +52,7 @@ const jsonLd = {
   breadcrumbs={[{ name: 'دليل التفعيل', path: '/setup/' }]}
   jsonLd={jsonLd}
 >
+  <VideoEmbed />
   <div class="layout">
     <nav class="toc" aria-label="خطوات الدليل">
       <ol>
