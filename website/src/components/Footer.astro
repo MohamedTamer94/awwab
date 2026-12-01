@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import { useTranslations, localPath, type Lang } from '../i18n/ui';
-import { REPO, TELEGRAM } from '../site';
+import { REPO, TELEGRAM, TELEGRAM_GROUP } from '../site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
@@ -32,6 +32,7 @@ const p = (s: string) => localPath(lang, s);
         <li><a href={p('/fortress/')}>{t('footer.fortress')}</a></li>
         {REPO && <li><a href={`https://github.com/${REPO}`} rel="noopener">{t('footer.source')}</a></li>}
         {TELEGRAM && <li><a href={TELEGRAM} rel="noopener">{t('footer.telegram')}</a></li>}
+        {TELEGRAM_GROUP && <li><a href={TELEGRAM_GROUP} rel="noopener">{t('footer.support')}</a></li>}
       </ul>
     </nav>
   </div>

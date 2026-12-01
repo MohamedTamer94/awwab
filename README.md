@@ -10,7 +10,9 @@ Free, open-source Android protection against explicit content, with an Islamic, 
 
 [**Website · الموقع**](https://mohamedtamer94.github.io/awwab/) ·
 [**Download · تحميل**](https://github.com/MohamedTamer94/awwab/releases/latest) ·
-[**Setup guide · دليل التفعيل**](https://mohamedtamer94.github.io/awwab/setup/)
+[**Setup guide · دليل التفعيل**](https://mohamedtamer94.github.io/awwab/setup/) ·
+[**Telegram · قناة تيليغرام**](https://t.me/awwab_app) ·
+[**Support group · مجموعة الدعم**](https://t.me/awwab_discussion)
 
 <img src="website/src/assets/screens/home.webp" width="150" alt="Home: the garden and the Protected badge"> <img src="website/src/assets/screens/guard.webp" width="150" alt="The block page"> <img src="website/src/assets/screens/setup_steps.webp" width="150" alt="Turning protection on"> <img src="website/src/assets/screens/urge1.webp" width="150" alt="The urge routine"> <img src="website/src/assets/screens/journey.webp" width="150" alt="The journey tab">
 
@@ -94,7 +96,7 @@ node --test tools/fortress-web/logic.test.mjs
 
 ## Contributing
 
-Wanted: testing on more phones and brands, Arabic proofreading, bug reports. Awwab sends no crash reports, so please open an [issue](https://github.com/MohamedTamer94/awwab/issues) with your phone model and Android version, plus `adb logcat` output if you can, and no personal data.
+Wanted: testing on more phones and brands, Arabic proofreading, bug reports. Awwab sends no crash reports, so please open an [issue](https://github.com/MohamedTamer94/awwab/issues) or write in the [Telegram support group](https://t.me/awwab_discussion) with your phone model and Android version, plus `adb logcat` output if you can, and no personal data.
 
 - **Text:** every string is in `app/src/main/res/values/strings.xml`, in Arabic. If a sentence differs for men and women, add both `NAME_m` and `NAME_f` and read them with `genderedStringResource(...)`. `StringPairsTest` enforces this.
 - **Religious content:** do not invent, paraphrase or attribute ayat or hadith. Every ayah and hadith must be checked by the content reviewer before a public release.

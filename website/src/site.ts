@@ -15,7 +15,10 @@ export const withBase = (path: string) => BASE + (path.startsWith('/') ? path : 
 export const REPO = 'MohamedTamer94/awwab';
 
 /** Telegram channel URL, blank until it exists. */
-export const TELEGRAM = '';
+export const TELEGRAM = 'https://t.me/awwab_app';
+
+/** Telegram discussion group: questions, support and bug reports. */
+export const TELEGRAM_GROUP = 'https://t.me/awwab_discussion';
 
 export const MIN_ANDROID = '8';
 export const LICENSE = 'GPL-3.0';

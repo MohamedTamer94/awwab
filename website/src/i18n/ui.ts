@@ -32,6 +32,7 @@ export const ui = {
     'footer.fortress': 'إعداد الحصن',
     'footer.source': 'المصدر على GitHub',
     'footer.telegram': 'قناة تيليغرام',
+    'footer.support': 'مجموعة الدعم',
     'footer.noTracking': 'هذا الموقع لا يستخدم أي أداة إحصاء أو تتبّع، ولا ملفات تعريف ارتباط.',
     'footer.license': 'الشيفرة مرخّصة بـ GPL-3.0',
     'download.cta': 'تحميل أوّاب',
