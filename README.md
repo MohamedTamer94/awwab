@@ -1,103 +1,113 @@
+<div align="center">
+
 # أوّاب · Awwab
 
-> كلما رجعت، وجدته غفورًا
+**كلما رجعت، وجدته غفورًا**
 
-تطبيق أندرويد مجاني ومفتوح المصدر يحمي من المحتوى الإباحي ويساعد على التعافي بطريقة إسلامية، بلا يأس ولا فضيحة. كل البيانات تبقى على الهاتف فقط.
+حماية مجانية للهاتف من المحتوى الإباحي، ورفيق للتعافي بلا خزي.
+<br>
+Free, open-source Android protection against explicit content, with an Islamic, shame-free recovery companion.
 
-A free, open-source Android app that blocks explicit content and helps Muslims recover from porn addiction with Islamic, shame-free support. Arabic only. No accounts, no servers, no tracking.
+[**Website · الموقع**](https://mohamedtamer94.github.io/awwab/) ·
+[**Download · تحميل**](https://github.com/MohamedTamer94/awwab/releases/latest) ·
+[**Setup guide · دليل التفعيل**](https://mohamedtamer94.github.io/awwab/setup/)
 
-## Status
+<img src="website/src/assets/screens/home.webp" width="150" alt="Home: the garden and the Protected badge"> <img src="website/src/assets/screens/guard.webp" width="150" alt="The block page"> <img src="website/src/assets/screens/setup_steps.webp" width="150" alt="Turning protection on"> <img src="website/src/assets/screens/urge1.webp" width="150" alt="The urge routine"> <img src="website/src/assets/screens/journey.webp" width="150" alt="The journey tab">
 
-**Milestone 1: Foundations** (this code)
+</div>
 
-- Kotlin + Jetpack Compose, always right-to-left, Arabic only
-- Theme: sand and green by day, night blue and gold in dark mode; IBM Plex Sans Arabic + Amiri Quran
-- Masculine/feminine string pairs (`NAME_m` / `NAME_f`), checked by a unit test
-- Local settings with DataStore; cloud backup and device transfer disabled (sitr)
-- Onboarding: welcome, gender, sitr, letter to self, cooling-off wait, protection (placeholder), done
-- Three tabs: Home (shield status, garden placeholder, urge button), Journey (placeholder), Settings
-- Cooling-off wait can only be made longer after onboarding
+<div dir="rtl" align="right">
 
-**Milestone 2: Blocking core**
+## ما هو أوّاب؟
 
-- Local DNS-filter VPN: ~95,000 bundled domains (adult + encrypted-DNS/VPN/proxy), subdomains included; upstream CleanBrowsing Family, then Cloudflare for Families
-- Forced SafeSearch (Google, all country domains), YouTube Restricted, Bing, DuckDuckGo
-- Known DoH/DoT servers routed into the tunnel and refused; pings to them still answered
-- Accessibility guard: closes Awwab's app info, uninstall dialog, its own accessibility and device-admin pages, other VPN apps' consent, VPN settings once always-on; shows a block page for blocked sites in 11 browsers
-- Device admin with no policies (only adds a guarded step before uninstall)
-- Cooling-off lock measured with uptime + boot count, so changing the clock can't skip it
-- Setup and disable screens; boot restart
+تطبيق أندرويد (٨ فما فوق) بالعربية فقط، مجاني بلا إعلانات ولا اشتراكات، ومفتوح المصدر بترخيص GPL-3.0. له نصفان:
 
-**Milestone 3: Recovery core**
+- **الحماية:** فلتر شبكة محلي، وحارس يغلق الصفحات والبحث والمقاطع القصيرة والتطبيقات المحجوبة، ومتصفح مفلتر، ووضع «الحصن» الاختياري.
+- **التعافي:** حديقة تنمو بالأيام النظيفة، و«لحظة» لوقت الرغبة، ومسار «زلّت قدمي» يبدأ بالرحمة، وتسجيل يومي ويوميات ودروس ووضع نوم وشريك موثوق.
 
-- Jannah garden: a tree that grows with total clean days (a slip pauses it, never kills it) and fruits at 40; palms from «سبحان الله العظيم وبحمده»; flowers from urges left for Allah
-- Tasbeeh screen: each tap plants a palm
-- «أحتاج مساعدة الآن»: dua, 5 guided breaths, leave the room, cold wudu, movement, the user's letter, then "has it passed?"
-- «زلّت قدمي»: mercy first (Az-Zumar 53, days kept), then ghusl, wudu, two rak'ahs of tawbah (dhikr instead for women who can't pray), istighfar, a good deed now
-- Block page: «نعم، تركتها لله» records a resisted urge
-- Journey tab: current day, clean days, best run, urges left for Allah, palms
-- Debug builds: Settings has "DEV: +5 clean days" and "DEV: reset journey"
+لا حسابات ولا خوادم ولا تحليلات، وبياناتك لا تغادر هاتفك. **النسخة الحالية ٠٫٩ تجريبية.**
 
-**Milestone 4: Know yourself**
+</div>
 
-- Quick access to «لحظة» without opening the app: Quick Settings tile, long-press shortcut, discreet home-screen widget
-- New urge routine: rate 0–10 + seek refuge (Al-A'raf 201); name it; change state by place + wudu; 3-minute urge surfing with dhikr; play it forward + «حُفّت الجنة بالمكاره»; one rotating anchor (Yusuf 23, An-Nazi'at 40–41, Al-Alaq 14, «ومن يستعفف يعفّه الله») + dua for chastity; re-rate, second wave if still strong
-- Daily check-in: morning intention, night mood + "did you keep it?", reminders at chosen times (discreet on the lock screen)
-- Chain map after a slip («خطوات الشيطان»): trigger, place, feeling, lead time → one lesson for the first step
-- Sleep mode: risky apps open behind a pause page (33 tasbeeh → 10 minutes) inside the sleep window; cannot be weakened while active
-- Risky-app awareness: time and opens per app, counted by the guard on the phone only
-- Insights on the Journey tab from the local journal (peak hours, place, feeling, trigger, routine effect, night use, intention effect), shown only with enough data
-- Private journal file (`files/journal.txt`), never backed up
+## Install
 
-**Milestone 5: Social-app leak**
+Awwab is not on Google Play: the store's policies restrict the accessibility, VPN and device-owner features that make the protection hard to bypass. Install it directly instead.
 
-- Keyword blocking (Arabic, Franco-Arab, English) in any app's search field while typing, and in browser address bars on submit; whole-word matching, leetspeak and diacritics handled; searches for help («ترك», "addiction", "nofap"…) are never blocked; nothing typed is stored
-- YouTube Shorts blocking (official app and ReVanced, verified on device) and Instagram Reels blocking (both verified on device)
-- Fully blocked apps (e.g. TikTok) open onto a block page that leads home
-- Turning any of these on is instant; turning one off waits 24 h (uptime-based) and can be cancelled
-- Keyword lists live in `app/src/main/assets/keywords/`
+1. Download the APK from the [latest release](https://github.com/MohamedTamer94/awwab/releases/latest): `arm64` for almost every phone, `arm32` only for phones running 32-bit Android.
+2. Check it against `SHA256SUMS` from the same release. Releases are signed with one key, certificate SHA-256 `7D:73:D7:28:0E:E2:0A:51:73:D6:3B:C6:80:0A:98:D9:57:EF:A7:59:74:21:39:D0:76:42:AE:EF:B8:61:D9:67`.
+3. Follow the [setup guide](https://mohamedtamer94.github.io/awwab/setup/) (Arabic, with screenshots). Android asks to allow installs from your browser, Play Protect may warn about an unknown app, and on Android 13+ you may have to allow "restricted settings" for the accessibility guard.
 
-Known limits: Chrome's address bar doesn't report typing, so Chrome searches are caught when submitted; a Short in YouTube's floating mini-player isn't detected.
+Android 8 or newer. No iPhone version.
 
-Known gap: only DNS goes through the VPN, so Android's "Block connections without VPN" must stay **off** (it would cut the internet). Carrying all traffic, NetGuard-style, is planned.
+## What it does
 
-Refresh blocklists with `tools/update-blocklists.sh` (HaGeZi, GPL-3.0).
+**Protection**
 
-**Browser music filter** (experimental, optional add-on, in the browser's menu; see [docs/music-filter.md](docs/music-filter.md))
+- **Network filter:** a local DNS-filter VPN with about 95,000 bundled domains (adult content plus encrypted-DNS, VPN and proxy servers), subdomains included. Forced SafeSearch on Google, Bing, DuckDuckGo and YouTube Restricted. Upstream DNS is CleanBrowsing Family, then Cloudflare for Families. Known DoH/DoT servers are refused.
+- **Guard:** an accessibility service that closes protected screens (Awwab's own settings, the uninstall dialog, other VPN apps), blocks sites in other browsers, blocks keywords typed into any search field (Arabic, Franco-Arab, English), closes YouTube Shorts and Instagram Reels, and blocks whole apps. It stores nothing you type.
+- **Browser:** Awwab's own GeckoView browser with uBlock Origin built in, an on-device image filter that blurs or blocks explicit images and optionally people, and an experimental music filter. Private tabs are deliberately not offered.
+- **Fortress (optional):** makes Awwab the device owner, which blocks safe mode, factory reset and VPN changes. Set up from a computer over WebUSB or on the phone over Wireless debugging.
+- **Leaving is always possible, never instant.** Turning a protection on is immediate. Turning one off waits through a cooling-off period you chose (24–72 h, measured with uptime so changing the clock does nothing) and can be cancelled.
 
-- Removes music from videos and audio in Awwab's browser and keeps the voices (sung vocals may stay), on the phone
-- DPDFNet (Ceva, Apache-2.0) on ONNX Runtime, filtering the page's streamed audio seconds ahead of the playhead; the video waits briefly at the start or after a seek instead of playing the original
-- Off by default; the model (~10 MB) is downloaded once when it's first switched on, and a speed check picks the variant for the phone
-- Works on Media Source players (YouTube, most video sites): WebM/Opus and MP4/AAC. Plain media files stay silent while it's on
+**Recovery**
 
-**Updates** (opt-in): about once a day Awwab asks GitHub for the latest release, checks the APK's SHA-256 and
-signing key, and installs it (silently in Fortress). Asked once in onboarding; switch in Settings. Builds for stores
-that forbid self-updaters pass `-Pawwab.updater=false`. See [docs/updates-plan.md](docs/updates-plan.md).
+- A garden that grows with clean days. A slip pauses it and never resets or kills it.
+- «لحظة»: an urge routine reachable from a Quick Settings tile, a widget or a shortcut: breathing, change of place, urge surfing, "play it forward", and one rotating anchor.
+- «زلّت قدمي»: starts with mercy, then ghusl, wudu, two rak'ahs of tawbah, istighfar and a good deed.
+- Daily check-ins, a private journal with insights (peak hours, triggers), lessons, sleep mode and a trusted partner.
+
+## Privacy
+
+There are no accounts, servers, analytics or crash reporting. Backup and device transfer are disabled. The complete list of network use:
+
+| What | When |
+|---|---|
+| DNS queries to CleanBrowsing / Cloudflare | Through the filter VPN |
+| uBlock Origin filter-list updates | In Awwab's browser |
+| DPDFNet music-filter model (Hugging Face, pinned and SHA-256 checked) | Only if you switch the music filter on |
+| Pages you open | In Awwab's browser |
+| GitHub API, then the APK and `SHA256SUMS` | The opt-in updater, about once a day; off until you say yes |
+
+The partner feature only starts a call, SMS or WhatsApp link that you tap. Anything that adds to this list is a product decision for the maintainer.
 
 ## Build
 
-Requirements: JDK 17+, Android SDK 36.
-
-There are two builds per CPU type: `arm64` (almost every phone) and `arm32` (phones running 32-bit Android).
+JDK 17+ and Android SDK 36 (`compileSdk` is 37.2 because GeckoView needs it). There are two flavors, `arm64` and `arm32`.
 
 ```bash
-./gradlew :app:assembleArm64Debug
+./gradlew :app:assembleArm64Debug      # debug APK, app id app.awwab.debug
+./gradlew :app:testArm64DebugUnitTest  # JVM tests (the decision logic has no Android types)
+node --test tools/fortress-web/logic.test.mjs
 ```
 
-```bash
-./gradlew :app:testArm64DebugUnitTest
-```
+- Release builds read `keystore.properties` (gitignored); without it they stay unsigned. R8 is on, so test a release APK on a phone, not just the debug one. Lint needs JDK 21.
+- `tools/update-blocklists.sh` refreshes the bundled HaGeZi lists. `npm --prefix website run dev` runs the website (Astro). The music-filter tests need `AWWAB_MUSIC_TESTDATA`.
+- Most behaviour depends on the device (accessibility events, OEM wording, VPN). Unit tests cover only the pure logic.
 
-The debug APK is written to `app/build/outputs/apk/arm64/debug/app-arm64-debug.apk` (use `assembleArm32Debug` for the 32-bit build). Debug builds install alongside release builds (`app.awwab.debug`) and have a "reset onboarding" button in Settings.
+[`CLAUDE.md`](CLAUDE.md) is a map of the architecture, and [`docs/`](docs) holds the design plans for [Fortress](docs/fortress-mode-plan.md), the [music filter](docs/music-filter.md), [updates](docs/updates-plan.md), the [urge routine](docs/urge-routine.md) and the [gender models](docs/gender-v3-plan.md).
 
-## Contributing text
+## Known limits
 
-All text is in `app/src/main/res/values/strings.xml`. If a sentence reads differently for men and women, add both `NAME_m` and `NAME_f` and read it with `genderedStringResource(...)`. Every ayah and hadith must be checked by the content reviewer before a public release.
+- Only DNS goes through the VPN, so Android's "Block connections without VPN" must stay **off** (it would cut the internet).
+- Chrome's address bar does not report typing, so Chrome searches are caught when submitted. A Short in YouTube's floating mini-player is not detected.
+- The music filter and people-blurring in video are experimental. Tested on two phones so far (Honor 400 and Galaxy A13), so other brands may show guard bugs.
+
+## Contributing
+
+Wanted: testing on more phones and brands, Arabic proofreading, bug reports. Awwab sends no crash reports, so please open an [issue](https://github.com/MohamedTamer94/awwab/issues) with your phone model and Android version, plus `adb logcat` output if you can, and no personal data.
+
+- **Text:** every string is in `app/src/main/res/values/strings.xml`, in Arabic. If a sentence differs for men and women, add both `NAME_m` and `NAME_f` and read them with `genderedStringResource(...)`. `StringPairsTest` enforces this.
+- **Religious content:** do not invent, paraphrase or attribute ayat or hadith. Every ayah and hadith must be checked by the content reviewer before a public release.
+- **New protection switches** follow the `InAppRepository` pattern: on is instant, off waits 24 h of uptime, the wait can be cancelled.
+- New models or vendored code must be recorded with their licences in `MODELS.md` or the section below.
 
 ## License
 
 Code: [GPL-3.0](LICENSE). The same list, with the full licence texts, is inside the app under
 Settings → «تراخيص المكوّنات» (`app/src/main/assets/licenses/`), because the APK is often shared without this README.
+
+<details>
+<summary>Third-party components and their licences</summary>
 
 Browser:
 
@@ -132,3 +142,5 @@ Quran, recitation and fonts:
 App libraries: AndroidX, Jetpack Compose and Material 3 (© The Android Open Source Project), Kotlin and kotlinx.coroutines (© JetBrains), all Apache-2.0.
 
 The YouTube, Instagram, Facebook and X icons used for the web-app shortcuts are trademarks of their owners, used only to identify those sites.
+
+</details>
