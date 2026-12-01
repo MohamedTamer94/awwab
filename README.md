@@ -35,7 +35,7 @@ Awwab is not on Google Play: the store's policies restrict the accessibility, VP
 
 1. Download the APK from the [latest release](https://github.com/MohamedTamer94/awwab/releases/latest): `arm64` for almost every phone, `arm32` only for phones running 32-bit Android.
 2. Check it against `SHA256SUMS` from the same release. Releases are signed with one key, certificate SHA-256 `7D:73:D7:28:0E:E2:0A:51:73:D6:3B:C6:80:0A:98:D9:57:EF:A7:59:74:21:39:D0:76:42:AE:EF:B8:61:D9:67`.
-3. Follow the [setup guide](https://mohamedtamer94.github.io/awwab/setup/) (Arabic, with screenshots). Android asks to allow installs from your browser, Play Protect may warn about an unknown app, and on Android 13+ you may have to allow "restricted settings" for the accessibility guard.
+3. Follow the [setup guide](https://mohamedtamer94.github.io/awwab/setup/) (Arabic, with screenshots). Android asks to allow installs from your browser. Google Play Protect may block the install ("This app was blocked to protect your device", with no install-anyway button): pause *Scan apps with Play Protect* in the Play Store, install, and turn it back on after setup. On Android 13+ you may also have to allow "restricted settings" for the accessibility guard.
 
 Android 8 or newer. No iPhone version.
 
